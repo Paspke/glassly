@@ -20,6 +20,7 @@ A glass theme for the Jellyfin 12 web client. Floating glass bars, menus and pla
 - **Six colour worlds.** Every user picks their own in the Jellyfin settings.
 - **Illustrated library covers** for eleven library types, with your library names on them. Prefer your own pictures? There is a [version without covers](#how-to-install-this-theme).
 - **Made for plugins too.** The [20 most popular plugins](#plugins) with pages, buttons or windows of their own are styled to match.
+- **Ready for the [Theme Switcher](#theme-switcher).** Colour worlds and covers become extras that every user switches on or off.
 - **Everything included.** Fonts, icons, logo and covers are inside the one CSS file, nothing else is loaded.
 - **Considerate.** Visible keyboard focus, and support for reduced motion, reduced transparency and higher contrast.
 
@@ -55,13 +56,13 @@ A glass theme for the Jellyfin 12 web client. Floating glass bars, menus and pla
 
 Choose one of the two versions and paste its line into the custom CSS box.
 
-**With library covers** (497 KB): your libraries get the illustrated covers shown above.
+**With library covers** (498 KB): your libraries get the illustrated covers shown above.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly.css");
 ```
 
-**Without library covers** (238 KB): your libraries keep the pictures they have in Jellyfin. Everything else is the same.
+**Without library covers** (240 KB): your libraries keep the pictures they have in Jellyfin. Everything else is the same.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly-no-covers.css");
@@ -81,12 +82,45 @@ Copy the whole content of [`theme/glassly.css`](theme/glassly.css) or [`theme/gl
 <details>
 <summary>Stay on one version</summary>
 
-Replace `@main` with a release tag, for example `@v1.0.0`. `@main` always gives you the latest version.
+Replace `@main` with a release tag, for example `@v1.2.0`. `@main` always gives you the latest version.
 </details>
+
+### Theme Switcher
+
+With the [Theme Switcher plugin](https://github.com/Paspke/jellyfin-theme-switcher), users pick Glassly and its extras under Settings > Themes.
+
+![Glassly in the Theme Switcher](previews/theme-switcher.jpg)
+
+1. Open Dashboard > Themes, choose *Add theme* and enter this as the import link:
+
+   ```css
+   @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly-no-covers.css");
+   ```
+
+2. Under *Extras and preview image*, add the extras you want to offer:
+
+   | Name | Import link |
+   |---|---|
+   | Library covers | `@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/library-covers.css");` |
+   | Colours: Indigo | `@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/indigo.css");` |
+   | Colours: Ruby | `@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/ruby.css");` |
+   | Colours: Deep Sea | `@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/deep-sea.css");` |
+   | Colours: Neon Rain | `@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/neon-rain.css");` |
+   | Colours: Amber | `@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/amber.css");` |
+   | No refraction | `@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/no-refraction.css");` |
+
+   Turn on *On by default* for *Library covers* if everyone should see them.
+
+3. Save. The preview image is found automatically.
+
+- **One colour at a time.** If several are ticked, the last one in the list wins. With none ticked, the colour follows Settings > Display > Theme as [described below](#1-colour-worlds).
+- **Daylight** is only available there, by choosing *Light*. A ticked colour replaces it.
+- **Your own changes**, such as a logo, go into the *CSS* field of the theme.
+- **The favicon** from step 7 stays the same for all themes.
 
 ## How to customise this theme?
 
-Put these below the `@import` line.
+Put these below the `@import` line, or into the *CSS* field of the Theme Switcher.
 
 ### 1. Colour worlds
 
@@ -209,7 +243,7 @@ Plugins without a page of their own, such as metadata providers, need no styling
 
 ## Contributing
 
-The theme lives in [`theme/src`](theme/src), one file per area. `theme/glassly.css` is built from it, so please do not edit it directly.
+The theme lives in [`theme/src`](theme/src), one file per area. `theme/glassly.css`, `theme/glassly-no-covers.css` and `theme/extras` are built from it, so please do not edit them directly.
 
 ```bash
 pip install -r tools/requirements.txt

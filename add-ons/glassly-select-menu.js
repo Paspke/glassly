@@ -6,8 +6,10 @@
   let menu = null, select = null, typed = '', typedAt = 0;
 
   // Only plain select fields with mouse/keyboard. Phones and TVs keep their own picker.
+  // Only while Glassly is loaded, because users of the Theme Switcher plugin may have picked another theme.
+  const active = () => getComputedStyle(document.documentElement).getPropertyValue('--gls-font') !== '';
   const usable = el => el instanceof HTMLSelectElement && !el.disabled && !el.multiple && el.size <= 1
-    && matchMedia('(pointer: fine)').matches && !document.documentElement.classList.contains('layout-tv');
+    && matchMedia('(pointer: fine)').matches && !document.documentElement.classList.contains('layout-tv') && active();
   const rows = () => [...menu.querySelectorAll('button:not(:disabled)')];
 
   function close(refocus) {

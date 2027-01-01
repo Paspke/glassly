@@ -1,10 +1,10 @@
-"""Builds theme/glassly.css and theme/glassly-no-covers.css from theme/src/*.css plus fonts, logo and covers.   Usage: python tools/build_theme.py
+"""Builds theme/glassly.css, theme/glassly-no-covers.css and theme/extras/*.css from theme/src/*.css plus fonts, logo and covers.   Usage: python tools/build_theme.py
 Needs: pillow"""
 import base64, io, pathlib, re
 from urllib.parse import quote
 from PIL import Image
 
-VERSION = "1.0.0"
+VERSION = "1.2.0"
 root = pathlib.Path(__file__).resolve().parent.parent
 b64 = lambda data: base64.b64encode(data).decode()
 font = lambda name: f'url("data:font/woff2;base64,{b64((root / "theme/fonts" / name).read_bytes())}") format("woff2")'
@@ -41,11 +41,12 @@ def logo_css():
 :root {{
     --gls-logo-height: 2.1em;
     --gls-logo-ratio: {ratio:.4f};
-    --gls-logo: {dark};
+    --gls-logo-auto: {dark};
+    --gls-logo: var(--gls-logo-auto);
 }}
 /* Light theme: dark lettering */
 :root[data-theme="light"] {{
-    --gls-logo: {light};
+    --gls-logo-auto: {light};
 }}
 /* Classic header (legacy layouts) */
 .headerLeft .pageTitleWithDefaultLogo {{
@@ -149,7 +150,45 @@ head = f'''/*!
 @font-face {{ font-family: "Figtree"; font-weight: 300 900; font-display: swap; src: {font("figtree.woff2")}; }}
 @font-face {{ font-family: "Glassly Icons"; font-display: block; src: {font("icons.woff2")}; }}
 '''
-body = "\n".join(p.read_text() for p in sorted((root / "theme/src").glob("*.css"))).replace("@@LENS@@", lens())
+sources = "\n".join(p.read_text() for p in sorted((root / "theme/src").glob("*.css")))
+body = sources.replace("@@LENS@@", lens())
 css = head + body + "\n" + logo_css()
-for name, text in {"glassly.css": css + "\n" + covers_css(), "glassly-no-covers.css": css}.items():
-    (root / "theme" / name).write_text(text); print(f"theme/{name}  {len(text.encode()) // 1024} KB")
+
+
+def rules(selector):
+    """All declarations of a selector in theme/src, as {property: value}. Later ones win."""
+    plain = re.sub(r"/\*.*?\*/", "", sources, flags=re.S)
+    found = re.findall(r"(?:^|[,}])\s*" + re.escape(selector) + r"\s*(?:,[^{}]*)?\{([^{}]*)\}", plain, re.M)
+    return dict(re.match(r"\s*([\w-]+)\s*:\s*(.*)", d, re.S).groups() for d in ";".join(found).split(";") if d.strip())
+
+
+def colour_css(name, theme):
+    """A dark colour world that no longer depends on the Jellyfin theme, as an extra for the Theme Switcher plugin.
+    Where the user has Jellyfin's light theme, everything that only the light world changes goes back to its dark value."""
+    line = lambda d: "\n".join(f"    {k}: {v};" for k, v in d.items())
+    world = {**rules(":root"), **rules(f':root[data-theme="{theme}"]')}
+    keys = rules(f':root[data-theme="{theme}"]').keys() | rules(':root[data-theme="dark"]').keys()
+    dark = {k: world[k] for k in world if k in keys}
+    back = {k: v for k, v in {**rules(":root"), **rules(":root[data-theme]")}.items() if k in rules(':root[data-theme="light"]') and k not in keys}
+    back["--gls-logo-auto"] = logo("glassly-logo")[0]
+    access = "\n".join(re.findall(r"^@media \(prefers-(?:reduced-transparency|contrast).*$", sources, re.M))
+    return f"""/* Glassly {VERSION} extra: {name}. Built file. Load it after the theme. */
+:root:root {{
+{line(dark)}
+    color-scheme: dark;
+}}
+:root[data-theme="light"] {{
+{line(back)}
+}}
+{access}
+"""
+
+
+WORLDS = {"indigo": "dark", "ruby": "appletv", "deep-sea": "blueradiance", "neon-rain": "purplehaze", "amber": "wmc"}
+files = {"glassly.css": css + "\n" + covers_css(), "glassly-no-covers.css": css,
+         "extras/library-covers.css": f"/* Glassly {VERSION} extra: library covers, for glassly-no-covers.css. Built file. */\n" + covers_css(),
+         "extras/no-refraction.css": f"/* Glassly {VERSION} extra: glass without refraction, for slow graphics hardware. Built file. */\n:root:root:root {{ --gls-lens: brightness(1); }}\n",
+         **{f"extras/{name}.css": colour_css(name, theme) for name, theme in WORLDS.items()}}
+(root / "theme/extras").mkdir(exist_ok=True)
+for name, text in files.items():
+    (root / "theme" / name).write_text(text); print(f"theme/{name}  {len(text.encode()) / 1024:.0f} KB")
