@@ -138,6 +138,8 @@ select option:checked { background-color: var(--gls-tint) !important; color: var
 .actionSheetMenuItem, .MuiPopover-paper .MuiMenuItem-root, .MuiAutocomplete-option { border-radius: calc(var(--gls-r-panel) - 8px) !important; margin: 1px 0 !important; font-weight: 560; transition: background var(--gls-fast), color var(--gls-fast), padding var(--gls-time) var(--gls-ease) !important; }
 .MuiMenu-list { padding: 7px; }
 .MuiPopover-paper .MuiMenuItem-root { padding: 9px 14px; }
+.MuiPopover-paper .MuiMenuItem-root:focus-visible { outline-offset: -2px; }   /* the ring stays inside its row */
+html:not(.layout-mobile) .MuiPopover-root:is([id^="app-"], #user-view-overflow-menu) .MuiPopover-paper { margin-top: 8px; }   /* menus of the top bar: clear of the bar */
 .MuiMenuItem-root .MuiListItemIcon-root { color: var(--gls-dim); transition: color var(--gls-fast), transform var(--gls-time) var(--gls-spring); }
 .MuiMenuItem-root.Mui-selected { background: rgb(var(--gls-rgb) / 0.22); }
 .actionsheetMenuItemIcon { color: var(--gls-dim); }

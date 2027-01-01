@@ -84,12 +84,14 @@ Copy the whole content of [`theme/glassly.css`](theme/glassly.css) or [`theme/gl
 <details>
 <summary>Stay on one version</summary>
 
-Replace `@main` with a release tag, for example `@v1.3.2`. `@main` always gives you the latest version.
+Replace `@main` with a release tag, for example `@v1.3.3`. `@main` always gives you the latest version.
 </details>
 
 ### Theme Switcher
 
-With the [Theme Switcher plugin](https://github.com/Paspke/jellyfin-theme-switcher), users pick Glassly and its extras under Settings > Themes. From version 1.3 of the plugin, the selection itself takes on Glassly's colours and font.
+With the [Theme Switcher plugin](https://github.com/Paspke/jellyfin-theme-switcher), users click their picture at the top right, open *Themes* and pick Glassly and its extras. The selection itself takes on Glassly's colours and font.
+
+On TVs, in the older layouts and with plugin versions before 1.4, *Themes* is in the Settings instead. Versions before 1.3 show the selection in Jellyfin's own colours.
 
 ![Glassly in the Theme Switcher](previews/theme-switcher.jpg)
 
