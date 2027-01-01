@@ -56,7 +56,7 @@ A glass theme for the Jellyfin 12 web client. Floating glass bars, menus and pla
 
 Choose one of the two versions and paste its line into the custom CSS box.
 
-**With library covers** (498 KB): your libraries get the illustrated covers shown above.
+**With library covers** (499 KB): your libraries get the illustrated covers shown above.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly.css");
@@ -82,12 +82,12 @@ Copy the whole content of [`theme/glassly.css`](theme/glassly.css) or [`theme/gl
 <details>
 <summary>Stay on one version</summary>
 
-Replace `@main` with a release tag, for example `@v1.2.0`. `@main` always gives you the latest version.
+Replace `@main` with a release tag, for example `@v1.3.0`. `@main` always gives you the latest version.
 </details>
 
 ### Theme Switcher
 
-With the [Theme Switcher plugin](https://github.com/Paspke/jellyfin-theme-switcher), users pick Glassly and its extras under Settings > Themes.
+With the [Theme Switcher plugin](https://github.com/Paspke/jellyfin-theme-switcher), users pick Glassly and its extras under Settings > Themes. From version 1.3 of the plugin, the selection itself takes on Glassly's colours and font.
 
 ![Glassly in the Theme Switcher](previews/theme-switcher.jpg)
 

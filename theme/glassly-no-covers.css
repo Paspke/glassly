@@ -1,5 +1,5 @@
 /*!
- * Glassly 1.2.0 – a glass theme for Jellyfin 12
+ * Glassly 1.3.0 – a glass theme for Jellyfin 12
  * MIT License. Built file, please edit theme/src instead.
  * Fonts: Figtree (SIL OFL 1.1), Material Icons Round (Apache 2.0)
  */
@@ -140,6 +140,11 @@
     --jf-palette-Slider-primaryTrack: var(--gls-s3);
     --jf-palette-TableCell-border: var(--gls-line);
     --jf-palette-Chip-defaultBorder: var(--gls-line);
+    /* Theme selection of the Theme Switcher plugin (1.3 and later) */
+    --theme-switcher-background: var(--gls-s1); --theme-switcher-text: var(--gls-text);
+    --theme-switcher-accent: var(--gls-btn); --theme-switcher-accent-text: var(--gls-on);
+    --theme-switcher-font: var(--gls-font); --theme-switcher-scheme: dark;
+
     --jf-palette-Avatar-defaultBg: var(--gls-s3);
 
     /* Light text on dark. Jellyfin's Apple TV theme has these the other way round */
@@ -149,6 +154,7 @@
 }
 
 :root[data-theme="light"] {
+    --theme-switcher-scheme: light;
     --jf-palette-text-primaryChannel: 21 22 43; --jf-palette-text-secondaryChannel: 0 0 0; --jf-palette-action-activeChannel: 0 0 0; --jf-palette-action-selectedChannel: 0 0 0;
     --jf-palette-common-background: #fff; --jf-palette-common-backgroundChannel: 255 255 255; --jf-palette-common-onBackground: #000; --jf-palette-common-onBackgroundChannel: 0 0 0; --jf-palette-dividerChannel: 0 0 0;
     --jf-palette-text-disabled: rgb(0 0 0 / 0.38); --jf-palette-action-disabled: rgb(0 0 0 / 0.26); --jf-palette-action-disabledBackground: rgb(0 0 0 / 0.12); --jf-palette-FilledInput-disabledBg: rgb(0 0 0 / 0.12);
