@@ -84,7 +84,7 @@ Copy the whole content of [`theme/glassly.css`](theme/glassly.css) or [`theme/gl
 <details>
 <summary>Stay on one version</summary>
 
-Replace `@main` with a release tag, for example `@v1.3.1`. `@main` always gives you the latest version.
+Replace `@main` with a release tag, for example `@v1.3.2`. `@main` always gives you the latest version.
 </details>
 
 ### Theme Switcher

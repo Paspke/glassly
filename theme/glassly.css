@@ -1,5 +1,5 @@
 /*!
- * Glassly 1.3.1 – a glass theme for Jellyfin 12
+ * Glassly 1.3.2 – a glass theme for Jellyfin 12
  * MIT License. Built file, please edit theme/src instead.
  * Fonts: Figtree (SIL OFL 1.1), Material Icons Round (Apache 2.0)
  */
@@ -1222,6 +1222,11 @@ body .ai-menu { --ai-glass: var(--gls-plate) !important; --ai-solid: var(--gls-p
 .jellyseerr-modal-button-primary { background: var(--gls-tint) !important; color: var(--gls-on) !important; box-shadow: none !important; }
 .jellyseerr-modal-button-secondary { background: rgb(255 255 255 / 0.14) !important; color: #fff !important; }
 .jellyseerr-section, .jellyseerr-discovery-header { --jellyseerr-accent: var(--gls-hi) !important; }
+
+/* Jellyfin Enhanced: Seerr button in the search field. The plugin places it for a field with a label above, Glassly's has none */
+.searchFields #jellyseerr-search-icon { top: 50%; right: 14px; }
+html:not(.layout-tv) .searchFields #jellyseerr-search-icon { height: 30px; }
+html:not(.layout-tv) .searchFields .inputContainer:has(#jellyseerr-search-icon) .emby-input { padding-right: 58px !important; }
 
 /* ── SeerrFin ── */
 .seerrfin-discover-card--backdrop .seerrfin-discover-backdrop-scalable, .seerrfin-skeleton-card, .seerrfin-box-card--logo .cardBox { border-radius: var(--gls-r-card) !important; }

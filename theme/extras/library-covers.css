@@ -1,4 +1,4 @@
-/* Glassly 1.3.1 extra: library covers, for glassly-no-covers.css. Built file. */
+/* Glassly 1.3.2 extra: library covers, for glassly-no-covers.css. Built file. */
 /* ══ 22. LIBRARY COVERS ══════════════════════════════════════════════════ */
 .card:is([data-type=CollectionFolder], [data-type=UserView]):is([data-collectiontype=movies], [data-collectiontype=tvshows], [data-collectiontype=boxsets], [data-collectiontype=livetv], [data-collectiontype=books], [data-collectiontype=music], [data-collectiontype=musicvideos], [data-collectiontype=playlists]) .cardScalable {
     container-type: inline-size;
