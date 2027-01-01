@@ -4,7 +4,7 @@ import base64, io, pathlib, re
 from urllib.parse import quote
 from PIL import Image
 
-VERSION = "1.3.3"
+VERSION = "1.3.4"
 root = pathlib.Path(__file__).resolve().parent.parent
 b64 = lambda data: base64.b64encode(data).decode()
 font = lambda name: f'url("data:font/woff2;base64,{b64((root / "theme/fonts" / name).read_bytes())}") format("woff2")'

@@ -23,6 +23,18 @@
     #slides-container :is(.detail-button, .favorite-button, .ss-chrome, .arrow):hover { background: rgb(255 255 255 / 0.26); transform: scale(1.1); }
     #slides-container .play-button:hover { background: #fff; transform: scale(1.05); }
 }
+/* Arrows next to the play button instead of far right. They hang on the favourite button, as the width of "Play" depends on the language.
+   An anchor added after the arrows only counts if its slide is in the flow: the slides are stacked with a negative margin instead */
+@supports (left: anchor(right)) and (width: anchor-size(width)) {
+    html:not([dir="rtl"]) #slides-container:is(.layout-marquee, .layout-plate) {
+        & .slide { position: relative; margin-bottom: calc(-1 * var(--slideshow-height)); }
+        & .slide.active .favorite-button { anchor-name: --gls-fav; }
+        & .arrow { position-anchor: --gls-fav; width: anchor-size(width); height: anchor-size(height); top: anchor(center) !important; right: auto; translate: 0 -50%; }
+        & .arrow i { font-size: 1.6rem; }
+        & .left-arrow { left: calc(anchor(right) + 15px); }
+        & .right-arrow { left: calc(anchor(right) + anchor-size(width) + 30px); }
+    }
+}
 #slides-container .dot { border-radius: 99px; }
 .layout-tv #slides-container :is(.detail-button, .favorite-button) { background: rgb(8 9 18 / 0.7); }
 
