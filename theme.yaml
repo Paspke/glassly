@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/awesome-jellyfin/awesome-jellyfin/main/assets/themes/schema.json
+#
+# Describes Glassly for the awesome-jellyfin theme list and its live preview:
+# https://awesome-jellyfin.github.io/themes/?gh=Paspke/glassly
+owners:
+  - Paspke
+name: Glassly
+author: Paspke
+author_url: https://github.com/Paspke
+repo: https://github.com/Paspke/glassly
+description: Glass bars, menus and player controls on top of full-size artwork, with rounded cards and six color schemes.
+versions:
+  - "12"
+recommends:
+  backdrops: true
+screenshots:
+  - url: https://raw.githubusercontent.com/Paspke/glassly/main/previews/home.jpg
+    title: Home
+  - url: https://raw.githubusercontent.com/Paspke/glassly/main/previews/movie.jpg
+    title: Movie
+  - url: https://raw.githubusercontent.com/Paspke/glassly/main/previews/library.jpg
+    title: Library
+  - url: https://raw.githubusercontent.com/Paspke/glassly/main/previews/series.jpg
+    title: Series
+  - url: https://raw.githubusercontent.com/Paspke/glassly/main/previews/album.jpg
+    title: Album
+  - url: https://raw.githubusercontent.com/Paspke/glassly/main/previews/mobile.jpg
+    title: Phone
+  - url: https://raw.githubusercontent.com/Paspke/glassly/main/previews/colours.jpg
+    title: Color schemes
+    hidden: true
+  - url: https://raw.githubusercontent.com/Paspke/glassly/main/previews/plugins.jpg
+    title: Plugins
+    description: 20 popular plugins are styled to match.
+    hidden: true
+variants:
+  - id: covers
+    name: With library covers
+    css: |-
+      @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly.css");
+  - id: no-covers
+    name: Without library covers
+    css: |-
+      @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly-no-covers.css");
+groups:
+  - id: shape
+    label: Shape and motion
+  - id: glass
+    label: Glass
+settings:
+  - id: colors
+    label: Colors
+    description: With Indigo, users can still pick another scheme under Settings > Display > Theme.
+    type: select
+    display: swatches
+    default: indigo
+    options:
+      - value: indigo
+        label: Indigo
+        swatch:
+          - "#7a72f2"
+          - "#151931"
+          - "#0a0c17"
+      - value: ruby
+        label: Ruby
+        swatch:
+          - "#f23a43"
+          - "#20151b"
+          - "#0f0a0d"
+        css: |-
+          @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/ruby.css");
+      - value: deep-sea
+        label: Deep Sea
+        swatch:
+          - "#1fb5bf"
+          - "#0e2029"
+          - "#06111a"
+        css: |-
+          @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/deep-sea.css");
+      - value: neon-rain
+        label: Neon Rain
+        swatch:
+          - "#d8469a"
+          - "#1f122d"
+          - "#10081a"
+        css: |-
+          @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/neon-rain.css");
+      - value: amber
+        label: Amber
+        swatch:
+          - "#f2ab3c"
+          - "#20170f"
+          - "#100b07"
+        css: |-
+          @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/amber.css");
+  - id: card-radius
+    label: Corner radius of cards
+    type: number
+    group: shape
+    page: home
+    default: 18
+    min: 0
+    max: 32
+    unit: px
+    var: --gls-r-card
+  - id: panel-radius
+    label: Corner radius of menus and dialogs
+    type: number
+    group: shape
+    default: 26
+    min: 0
+    max: 40
+    unit: px
+    var: --gls-r-panel
+  - id: no-lift
+    label: Cards stay still on hover
+    type: toggle
+    group: shape
+    default: false
+    css: |-
+      :root {
+        --gls-lift: 0;
+      }
+  - id: blur
+    label: Blur of bars and menus
+    type: number
+    group: glass
+    default: 14
+    min: 0
+    max: 30
+    unit: px
+    var: --gls-blur
+  - id: no-refraction
+    label: No refraction
+    description: For slow graphics hardware. Only Chromium browsers show the refraction.
+    type: toggle
+    group: glass
+    default: false
+    css: |-
+      @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/extras/no-refraction.css");

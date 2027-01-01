@@ -1,0 +1,11 @@
+name: Idea
+description: Something Glassly could do better, or a plugin it should support.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: For a plugin, please add the link to it.
+    validations:
+      required: true

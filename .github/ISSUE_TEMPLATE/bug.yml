@@ -1,0 +1,43 @@
+name: Something looks wrong
+description: A part of Jellyfin looks broken or hard to read with Glassly.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and where?
+      description: The page, what you see and what you expected. A screenshot helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: jellyfin
+    attributes:
+      label: Jellyfin version
+      placeholder: "12.4"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser or app, and device
+      placeholder: Firefox 150 on Windows, or the Android app
+    validations:
+      required: true
+  - type: textarea
+    id: css
+    attributes:
+      label: Your custom CSS
+      description: The `@import` line and everything below it.
+      render: css
+  - type: input
+    id: plugins
+    attributes:
+      label: Plugins that change the web client
+      placeholder: Jellyfin Enhanced, Media Bar
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: Before you send this
+      options:
+        - label: I reloaded with Ctrl+Shift+R and removed other themes.
+          required: true

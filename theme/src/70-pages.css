@@ -9,7 +9,7 @@
 .guide-channelHeaderCell { background: color-mix(in srgb, var(--gls-s2) 88%, transparent) !important; border-radius: 18px !important; margin: 0 8px 8px 0 !important; font-weight: 650; height: 62px !important; transition: background var(--gls-fast), color var(--gls-fast); }
 .channelPrograms { border: 0 !important; height: 62px !important; margin: 0 0 8px !important; contain: none; }
 .programCell { top: 0 !important; bottom: 0 !important; background: var(--gls-s1) padding-box !important; border-radius: 18px !important; border-right: 6px solid transparent !important; transition: background var(--gls-fast), color var(--gls-fast), box-shadow var(--gls-time); font-weight: 560; color: var(--gls-text); }
-.programCell-active { background: color-mix(in srgb, var(--gls-mid) 26%, var(--gls-s1)) padding-box !important; }
+.programCell.programCell-active { background: color-mix(in srgb, var(--gls-mid) 26%, var(--gls-s1)) padding-box !important; }
 .guideProgramName { padding-left: 14px !important; }
 .guideProgramSecondaryInfo { padding-left: 14px; color: var(--gls-dim); }
 @media (hover: hover) { .programCell:hover { background: var(--gls-s3) padding-box !important; color: var(--gls-hi); } .guide-channelHeaderCell:hover { background: var(--gls-s3) !important; color: var(--gls-hi); } }

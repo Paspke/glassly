@@ -1,7 +1,10 @@
-/* ══ 3. BASE ══════════════════════════════════════════════════════════════ */
+/* ══ 3. BASE ══════════════════════════════════════════════════════════════
+   A few selectors here are stronger than they seem to need. They also have to win where Jellyfin's
+   own colours load after the theme, such as in the awesome-jellyfin preview */
 html, body, .skinHeader, .emby-button, .emby-input, .emby-select, .emby-textarea, button, input, select, textarea,
 [class*="Mui"]:not(.MuiIcon-root, .material-icons) { font-family: var(--gls-font); }
-html { font-weight: 450; color: var(--gls-text); scroll-behavior: smooth; }
+:root { color: var(--gls-text); }
+html { font-weight: 450; scroll-behavior: smooth; }
 body { letter-spacing: 0.002em; }
 h1, h2, h3, .sectionTitle { font-weight: 750; letter-spacing: -0.015em; }
 ::selection { background: var(--gls-lo); color: #fff; }
@@ -17,8 +20,8 @@ html { background: var(--gls-bg); }
         radial-gradient(70vw 60vh at 4% -8%, color-mix(in srgb, var(--gls-bg2) 90%, transparent), transparent 74%),
         var(--gls-bg) !important;
 }
+:root .backgroundContainer.withBackdrop { opacity: 1; }
 .backgroundContainer.withBackdrop {
-    opacity: 1;
     background: linear-gradient(180deg, color-mix(in srgb, var(--gls-bg) 62%, transparent), color-mix(in srgb, var(--gls-bg) 94%, transparent) 62%) !important;
 }
 .backgroundContainer.backgroundContainer-transparent { background: none !important; }
@@ -48,5 +51,5 @@ html { background: var(--gls-bg); }
 .mdl-spinner__layer-2, .mdl-spinner__layer-4 { border-color: var(--gls-spot) !important; }
 .mdl-spinner__circle { border-width: 4px !important; }
 
-.appfooter { background: none; }
+:root .appfooter { background: none; }
 hr, .MuiDivider-root { border-color: var(--gls-line) !important; }

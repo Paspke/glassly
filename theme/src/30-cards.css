@@ -14,7 +14,7 @@
 .cardBox:not(.visualCardBox) .cardPadder { background: linear-gradient(150deg, var(--gls-s2), var(--gls-s1)); }
 .cardImageContainer, .blurhash-canvas { transition: transform calc(var(--gls-card-time) * 1.3) var(--gls-card-ease), filter var(--gls-time); }
 .cardImageIcon, .cardPadder .cardImageIcon { color: rgb(var(--gls-rgb) / 0.55) !important; }
-.defaultCardBackground { background-color: transparent; }
+:root .defaultCardBackground { background-color: transparent; }
 
 @media (hover: hover) and (pointer: fine) {
     .card:hover .cardBox { transform: translateY(calc(-5px * var(--gls-lift))) scale(calc(1 + 0.025 * var(--gls-lift))); }

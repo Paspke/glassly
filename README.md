@@ -11,6 +11,8 @@
 
 A glass theme for the Jellyfin 12 web client. Floating glass bars, menus and player controls on top of calm, full-size artwork, on desktop, phone and TV. One line to install.
 
+**[Try Glassly in the browser](https://awesome-jellyfin.github.io/themes/?gh=Paspke/glassly)** with your choice of colours and corners. It opens in the theme preview of awesome-jellyfin, nothing to install.
+
 ## Key features
 
 - **Glass where it belongs.** Bars, menus, dialogs, buttons and the player are made of glass. Your content is not.
@@ -82,7 +84,7 @@ Copy the whole content of [`theme/glassly.css`](theme/glassly.css) or [`theme/gl
 <details>
 <summary>Stay on one version</summary>
 
-Replace `@main` with a release tag, for example `@v1.3.0`. `@main` always gives you the latest version.
+Replace `@main` with a release tag, for example `@v1.3.1`. `@main` always gives you the latest version.
 </details>
 
 ### Theme Switcher
@@ -239,7 +241,7 @@ Plugins without a page of their own, such as metadata providers, need no styling
 1. **Nothing changed, or an old version shows up.** Reload with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>. In apps, sign out and in again. The CDN can take up to 12 hours to pick up a new version from `@main`.
 2. **The details page shows a poster instead of a large picture.** Turn on Settings > Display > Backdrops. Every user sets this for themselves. Items without a backdrop show their poster at the top right.
 3. **It stutters.** Turn off refraction (see above), or lower `--gls-blur`.
-4. **Something overlaps or looks broken.** Remove other custom CSS first. If it is still there, open an issue with a screenshot, your Jellyfin version and your browser.
+4. **Something overlaps or looks broken.** Remove other custom CSS first. If it is still there, [open an issue](https://github.com/Paspke/glassly/issues/new/choose) with a screenshot, your Jellyfin version and your browser.
 
 ## Contributing
 
@@ -248,11 +250,16 @@ The theme lives in [`theme/src`](theme/src), one file per area. `theme/glassly.c
 ```bash
 pip install -r tools/requirements.txt
 python tools/build_theme.py
+python tools/check.py
 ```
+
+The check looks for CSS errors and dead links. GitHub runs it on every push and pull request, and also makes sure that the built files are up to date.
+
+[`theme.yaml`](theme.yaml) describes the theme and its options for the browser preview.
 
 Logo, icons and the login background are drawn by `tools/build_logo.py`, `tools/build_favicon.py` and `tools/build_branding.py`. These also need `playwright install chromium`.
 
-Found a bug or have an idea? Open an issue.
+Found a bug or have an idea? [Open an issue](https://github.com/Paspke/glassly/issues/new/choose).
 
 ## Credits
 

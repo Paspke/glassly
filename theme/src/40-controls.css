@@ -4,6 +4,7 @@
     background: var(--gls-fill); color: var(--gls-text); border: 0; padding: 0.82em 1.5em; box-shadow: none;
     transition: transform var(--gls-time) var(--gls-spring), box-shadow var(--gls-time), background var(--gls-fast), filter var(--gls-fast);
 }
+.raised.emby-button { background: var(--gls-fill); color: var(--gls-text); }
 .MuiButton-outlined { background: var(--gls-fill); }
 .button-submit, .raised.button-submit, .MuiButton-containedPrimary, .raised.raised-mini.btnPlay { background: var(--gls-btn) !important; color: var(--gls-on) !important; border-color: transparent !important; }
 .button-delete, .raised.button-delete, .MuiButton-containedError { background: #d0304a !important; color: #fff !important; border-color: transparent; }

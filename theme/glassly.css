@@ -1,5 +1,5 @@
 /*!
- * Glassly 1.3.0 – a glass theme for Jellyfin 12
+ * Glassly 1.3.1 – a glass theme for Jellyfin 12
  * MIT License. Built file, please edit theme/src instead.
  * Fonts: Figtree (SIL OFL 1.1), Material Icons Round (Apache 2.0)
  */
@@ -169,10 +169,13 @@
     :root:not(.layout-tv) { --gls-lens: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cfilter%20id%3D%22g%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeImage%20href%3D%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520width%253D%2522100%2525%2522%2520height%253D%2522100%2525%2522%253E%253Cdefs%253E%253ClinearGradient%2520id%253D%2522l%2522%2520%253E%253Cstop%2520offset%253D%25220.0%2522%2520stop-color%253D%2522rgb%2528255%252C0%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.2%2522%2520stop-color%253D%2522rgb%2528209%252C0%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.4%2522%2520stop-color%253D%2522rgb%2528174%252C0%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.6%2522%2520stop-color%253D%2522rgb%2528148%252C0%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.8%2522%2520stop-color%253D%2522rgb%2528133%252C0%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25221.0%2522%2520stop-color%253D%2522rgb%2528128%252C0%252C0%2529%2522/%253E%253C/linearGradient%253E%253ClinearGradient%2520id%253D%2522r%2522%2520%253E%253Cstop%2520offset%253D%25220.0%2522%2520stop-color%253D%2522rgb%2528128%252C0%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.2%2522%2520stop-color%253D%2522rgb%2528123%252C0%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.4%2522%2520stop-color%253D%2522rgb%2528108%252C0%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.6%2522%2520stop-color%253D%2522rgb%252882%252C0%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.8%2522%2520stop-color%253D%2522rgb%252846%252C0%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25221.0%2522%2520stop-color%253D%2522rgb%25280%252C0%252C0%2529%2522/%253E%253C/linearGradient%253E%253ClinearGradient%2520id%253D%2522t%2522%2520x2%253D%25220%2522%2520y2%253D%25221%2522%253E%253Cstop%2520offset%253D%25220.0%2522%2520stop-color%253D%2522rgb%25280%252C255%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.2%2522%2520stop-color%253D%2522rgb%25280%252C209%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.4%2522%2520stop-color%253D%2522rgb%25280%252C174%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.6%2522%2520stop-color%253D%2522rgb%25280%252C148%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.8%2522%2520stop-color%253D%2522rgb%25280%252C133%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25221.0%2522%2520stop-color%253D%2522rgb%25280%252C128%252C0%2529%2522/%253E%253C/linearGradient%253E%253ClinearGradient%2520id%253D%2522b%2522%2520x2%253D%25220%2522%2520y2%253D%25221%2522%253E%253Cstop%2520offset%253D%25220.0%2522%2520stop-color%253D%2522rgb%25280%252C128%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.2%2522%2520stop-color%253D%2522rgb%25280%252C123%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.4%2522%2520stop-color%253D%2522rgb%25280%252C108%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.6%2522%2520stop-color%253D%2522rgb%25280%252C82%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25220.8%2522%2520stop-color%253D%2522rgb%25280%252C46%252C0%2529%2522/%253E%253Cstop%2520offset%253D%25221.0%2522%2520stop-color%253D%2522rgb%25280%252C0%252C0%2529%2522/%253E%253C/linearGradient%253E%253C/defs%253E%253Crect%2520width%253D%2522100%2525%2522%2520height%253D%2522100%2525%2522%2520fill%253D%2522%2523800000%2522/%253E%253Crect%2520width%253D%252220%2522%2520height%253D%2522100%2525%2522%2520fill%253D%2522url%2528%2523l%2529%2522/%253E%253Csvg%2520x%253D%2522100%2525%2522%2520overflow%253D%2522visible%2522%253E%253Crect%2520x%253D%2522-20%2522%2520width%253D%252220%2522%2520height%253D%2522100%2525%2522%2520fill%253D%2522url%2528%2523r%2529%2522/%253E%253C/svg%253E%253Cg%2520style%253D%2522mix-blend-mode%253Ascreen%2522%253E%253Crect%2520width%253D%2522100%2525%2522%2520height%253D%2522100%2525%2522%2520fill%253D%2522%2523008000%2522/%253E%253Crect%2520width%253D%2522100%2525%2522%2520height%253D%252220%2522%2520fill%253D%2522url%2528%2523t%2529%2522/%253E%253Csvg%2520y%253D%2522100%2525%2522%2520overflow%253D%2522visible%2522%253E%253Crect%2520y%253D%2522-20%2522%2520width%253D%2522100%2525%2522%2520height%253D%252220%2522%2520fill%253D%2522url%2528%2523b%2529%2522/%253E%253C/svg%253E%253C/g%253E%253C/svg%253E%22%20preserveAspectRatio%3D%22none%22%20result%3D%22m%22/%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22m%22%20scale%3D%2234%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22/%3E%3C/filter%3E%3C/svg%3E#g"); }
 }
 
-/* ══ 3. BASE ══════════════════════════════════════════════════════════════ */
+/* ══ 3. BASE ══════════════════════════════════════════════════════════════
+   A few selectors here are stronger than they seem to need. They also have to win where Jellyfin's
+   own colours load after the theme, such as in the awesome-jellyfin preview */
 html, body, .skinHeader, .emby-button, .emby-input, .emby-select, .emby-textarea, button, input, select, textarea,
 [class*="Mui"]:not(.MuiIcon-root, .material-icons) { font-family: var(--gls-font); }
-html { font-weight: 450; color: var(--gls-text); scroll-behavior: smooth; }
+:root { color: var(--gls-text); }
+html { font-weight: 450; scroll-behavior: smooth; }
 body { letter-spacing: 0.002em; }
 h1, h2, h3, .sectionTitle { font-weight: 750; letter-spacing: -0.015em; }
 ::selection { background: var(--gls-lo); color: #fff; }
@@ -188,8 +191,8 @@ html { background: var(--gls-bg); }
         radial-gradient(70vw 60vh at 4% -8%, color-mix(in srgb, var(--gls-bg2) 90%, transparent), transparent 74%),
         var(--gls-bg) !important;
 }
+:root .backgroundContainer.withBackdrop { opacity: 1; }
 .backgroundContainer.withBackdrop {
-    opacity: 1;
     background: linear-gradient(180deg, color-mix(in srgb, var(--gls-bg) 62%, transparent), color-mix(in srgb, var(--gls-bg) 94%, transparent) 62%) !important;
 }
 .backgroundContainer.backgroundContainer-transparent { background: none !important; }
@@ -219,7 +222,7 @@ html { background: var(--gls-bg); }
 .mdl-spinner__layer-2, .mdl-spinner__layer-4 { border-color: var(--gls-spot) !important; }
 .mdl-spinner__circle { border-width: 4px !important; }
 
-.appfooter { background: none; }
+:root .appfooter { background: none; }
 hr, .MuiDivider-root { border-color: var(--gls-line) !important; }
 
 /* ══ 4. HEADER: floating glass groups ════════════════════════════════════
@@ -325,7 +328,7 @@ body:has(#itemDetailPage:not(.hide)) .MuiAppBar-root::before { background: linea
 .cardBox:not(.visualCardBox) .cardPadder { background: linear-gradient(150deg, var(--gls-s2), var(--gls-s1)); }
 .cardImageContainer, .blurhash-canvas { transition: transform calc(var(--gls-card-time) * 1.3) var(--gls-card-ease), filter var(--gls-time); }
 .cardImageIcon, .cardPadder .cardImageIcon { color: rgb(var(--gls-rgb) / 0.55) !important; }
-.defaultCardBackground { background-color: transparent; }
+:root .defaultCardBackground { background-color: transparent; }
 
 @media (hover: hover) and (pointer: fine) {
     .card:hover .cardBox { transform: translateY(calc(-5px * var(--gls-lift))) scale(calc(1 + 0.025 * var(--gls-lift))); }
@@ -429,6 +432,7 @@ svg.indicatorIcon { width: 18px !important; height: 18px !important; flex: none;
     background: var(--gls-fill); color: var(--gls-text); border: 0; padding: 0.82em 1.5em; box-shadow: none;
     transition: transform var(--gls-time) var(--gls-spring), box-shadow var(--gls-time), background var(--gls-fast), filter var(--gls-fast);
 }
+.raised.emby-button { background: var(--gls-fill); color: var(--gls-text); }
 .MuiButton-outlined { background: var(--gls-fill); }
 .button-submit, .raised.button-submit, .MuiButton-containedPrimary, .raised.raised-mini.btnPlay { background: var(--gls-btn) !important; color: var(--gls-on) !important; border-color: transparent !important; }
 .button-delete, .raised.button-delete, .MuiButton-containedError { background: #d0304a !important; color: #fff !important; border-color: transparent; }
@@ -878,7 +882,7 @@ body:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop { backgro
 .guide-channelHeaderCell { background: color-mix(in srgb, var(--gls-s2) 88%, transparent) !important; border-radius: 18px !important; margin: 0 8px 8px 0 !important; font-weight: 650; height: 62px !important; transition: background var(--gls-fast), color var(--gls-fast); }
 .channelPrograms { border: 0 !important; height: 62px !important; margin: 0 0 8px !important; contain: none; }
 .programCell { top: 0 !important; bottom: 0 !important; background: var(--gls-s1) padding-box !important; border-radius: 18px !important; border-right: 6px solid transparent !important; transition: background var(--gls-fast), color var(--gls-fast), box-shadow var(--gls-time); font-weight: 560; color: var(--gls-text); }
-.programCell-active { background: color-mix(in srgb, var(--gls-mid) 26%, var(--gls-s1)) padding-box !important; }
+.programCell.programCell-active { background: color-mix(in srgb, var(--gls-mid) 26%, var(--gls-s1)) padding-box !important; }
 .guideProgramName { padding-left: 14px !important; }
 .guideProgramSecondaryInfo { padding-left: 14px; color: var(--gls-dim); }
 @media (hover: hover) { .programCell:hover { background: var(--gls-s3) padding-box !important; color: var(--gls-hi); } .guide-channelHeaderCell:hover { background: var(--gls-s3) !important; color: var(--gls-hi); } }

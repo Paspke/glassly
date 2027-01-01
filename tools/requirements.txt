@@ -1,6 +1,9 @@
 numpy
 scipy
-pillow
+pillow==13.0.0
 playwright
 fonttools
 brotli
+tinycss2
+pyyaml
+jsonschema

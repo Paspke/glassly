@@ -1,0 +1,26 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      # Pillow is pinned, because another version could pack the covers differently
+      - run: pip install pillow==13.0.0 tinycss2 pyyaml jsonschema
+      - name: Built files match theme/src
+        run: |
+          python tools/build_theme.py
+          git diff --exit-code --stat -- theme
+      - name: CSS, links and theme.yaml
+        run: python tools/check.py
