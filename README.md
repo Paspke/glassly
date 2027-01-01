@@ -18,7 +18,7 @@ A glass theme for the Jellyfin 12 web client. Floating glass bars, menus and pla
 - **Cinematic details pages.** Full-width backdrop, title logo, description and buttons at the bottom left, credits to the right.
 - **Rounded cards with smooth hover.** Cards lift and zoom, records slide out of their album sleeve, people are round.
 - **Six colour worlds.** Every user picks their own in the Jellyfin settings.
-- **Illustrated library covers** for eleven library types, with your library names on them.
+- **Illustrated library covers** for eleven library types, with your library names on them. Prefer your own pictures? There is a [version without covers](#how-to-install-this-theme).
 - **Everything included.** Fonts, icons, logo and covers are inside the one CSS file, nothing else is loaded.
 - **Considerate.** Visible keyboard focus, and support for reduced motion, reduced transparency and higher contrast.
 
@@ -48,10 +48,18 @@ A glass theme for the Jellyfin 12 web client. Floating glass bars, menus and pla
 
 ## How to install this theme?
 
-Paste this line into the custom CSS box:
+Choose one of the two versions and paste its line into the custom CSS box.
+
+**With library covers** (458 KB): your libraries get the illustrated covers shown above.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly.css");
+```
+
+**Without library covers** (200 KB): your libraries keep the pictures they have in Jellyfin. Everything else is the same.
+
+```css
+@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly-no-covers.css");
 ```
 
 - **For everyone on your server:** Dashboard > Branding > Custom CSS code, then save.
@@ -60,17 +68,9 @@ Paste this line into the custom CSS box:
 Remove other themes first. Reload with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>.
 
 <details>
-<summary>Without the illustrated library covers</summary>
-
-```css
-@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly-no-covers.css");
-```
-</details>
-
-<details>
 <summary>Without a CDN</summary>
 
-Copy the whole content of [`theme/glassly.css`](theme/glassly.css) into the custom CSS box. Updates are then up to you.
+Copy the whole content of [`theme/glassly.css`](theme/glassly.css) or [`theme/glassly-no-covers.css`](theme/glassly-no-covers.css) into the custom CSS box. Updates are then up to you.
 </details>
 
 <details>
@@ -129,7 +129,7 @@ For slow graphics hardware:
 
 ### 5. Your own library covers
 
-Anime, manga and comics libraries are recognised by their name or folder. Every cover can be replaced:
+Anime, manga and comics libraries are recognised by their name or folder. Every cover can be replaced (only in the version with covers):
 
 ```css
 :root {
