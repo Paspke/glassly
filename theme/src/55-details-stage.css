@@ -1,0 +1,118 @@
+
+/* ══ 10b. DETAILS PAGE AS A STAGE ════════════════════════════════════════
+   Movies, series, seasons, episodes: full-width picture; logo, description and buttons at the bottom left, credits to
+   the right, everything minor in one row below. All other pages keep the poster.
+   This depends on the media type, not on the picture: Jellyfin only reports a backdrop once it has loaded. */
+@media (min-width: 1000px) {
+:root:not(.layout-mobile) body #itemDetailPage:not(.hide, #x):has(.btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"], [data-type="BoxSet"], [data-type="Video"])) {
+    --gls-poster-top: calc(-1 * (var(--gls-start) + 160px));
+    --gls-start: max(130px, 100vh - 770px);      /* free picture area above the logo */
+    display: flow-root;
+
+    /* Poster: only if there is no backdrop after 2 s, then it fades in at the top right */
+    & .detailPagePrimaryContainer > .detailImageContainer { grid-area: auto !important; position: absolute !important; top: var(--gls-poster-top); right: var(--gls-side); width: clamp(170px, 15vw, 250px) !important; margin: 0 !important; opacity: 0; pointer-events: none; animation: gls-poster 0.7s 2s var(--gls-ease) forwards; }
+    & .detailPagePrimaryContainer > .detailImageContainer .card { position: static !important; }
+    :root:has(.backgroundContainer.withBackdrop) & .detailPagePrimaryContainer > .detailImageContainer { display: none !important; }
+    & .detailLogo { position: relative !important; inset: auto !important; width: min(40vw, 500px) !important; height: 150px !important; margin: var(--gls-start) 0 20px var(--gls-side) !important; }
+    :root:not([data-theme="light"]) & .detailLogo:not(.hide) { display: block !important; }   /* Jellyfin hides it on TVs and in narrow windows */
+    &:not(:has(.detailLogo:not(.hide))) .detailPagePrimaryContainer, :root[data-theme="light"] & .detailPagePrimaryContainer { padding-top: calc(var(--gls-start) + 90px) !important; --gls-poster-top: 10px; }
+
+    /* Grid: content on the left, credits on the right, full width below */
+    & .detailPagePrimaryContainer { grid-template-columns: minmax(0, 800px) minmax(250px, 370px); grid-template-rows: none; grid-auto-rows: auto; justify-content: space-between; column-gap: 60px; row-gap: 0; padding: 0 var(--gls-side) 26px !important; transition: none; }
+    & :is(.detailRibbon, .infoWrapper, .detailPagePrimaryContent, .detailPagePrimaryContent > .detailSection, .detailSectionContent) { display: contents !important; }
+    & .detailPagePrimaryContainer :is(.nameContainer, .itemMiscInfo, .mainDetailButtons, .tagline, .overview, .overview-controls, .trackSelections, .recordingFields, #seriesAirTime) { grid-column: 1; }
+    & .nameContainer { grid-row: 1; }
+    & .itemMiscInfo { margin: 0 0 12px !important; }
+    & .itemMiscInfo-primary { grid-row: 2; }
+    & .itemMiscInfo-secondary { grid-row: 3; }
+    & .itemMiscInfo { text-shadow: 0 1px 10px color-mix(in srgb, var(--gls-bg) 85%, transparent), 0 0 3px color-mix(in srgb, var(--gls-bg) 60%, transparent); }
+    & .tagline { grid-row: 4; font-size: 1.08rem; color: var(--gls-text); margin: 0 0 6px; }
+    & .overview { grid-row: 5; font-size: 1.04rem; line-height: 1.55; max-width: 680px; text-shadow: 0 1px 12px color-mix(in srgb, var(--gls-bg) 70%, transparent); }
+    & .overview-controls { grid-row: 6; justify-content: flex-start; text-align: left; margin: 2px 0 0; }
+    & .overview-controls .overview-expand { margin: 0 !important; padding: 0 !important; }
+    & #seriesAirTime { grid-row: 7; margin: 6px 0 0; color: var(--gls-dim); font-size: 0.94rem; }
+    & .mainDetailButtons { grid-row: 8; margin: 22px 0 0 !important; }
+    & .trackSelections { grid-row: 9; margin: 20px 0 0 !important; gap: 8px; align-self: start; font-size: 0.94rem; }
+    & .detailTrackSelect { max-width: 215px; }
+    & .recordingFields { grid-row: 10; }
+    & .itemGenres:empty { display: none; }
+
+    /* The logo replaces the title, which stays available to screen readers */
+    :root:not([data-theme="light"]) &:has(.detailLogo:not(.hide)) .nameContainer:not(:has(.parentName)) .parentNameLast { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    :root:not([data-theme="light"]) &:has(.detailLogo:not(.hide)) .nameContainer > h1.parentName { display: none; }
+    & .nameContainer a { color: inherit !important; }
+    & .nameContainer > :is(h1.parentNameLast, h3) ~ .itemName { font-size: 1.05rem !important; font-weight: 560; letter-spacing: 0; color: var(--gls-dim); }
+    & .nameContainer .itemName:not(.parentNameLast) { margin-bottom: 10px !important; line-height: 1.15; }
+
+    /* Credits: a narrow column that ends level with the buttons */
+    & .itemDetailsGroup { grid-column: 2; grid-row: 1 / span 10; align-self: end; gap: 12px; font-size: 0.95rem; text-shadow: 0 1px 12px color-mix(in srgb, var(--gls-bg) 80%, transparent); }
+    & .itemDetailsGroup > div:empty { display: none; }
+    & .detailsGroupItem { gap: 14px; line-height: 1.45; }
+    & .detailsGroupItem .label { flex: 0 0 76px; font-size: inherit; line-height: inherit; margin: 0; }
+    & .detailsGroupItem .label + * { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+    & .detailsGroupItem a { color: var(--gls-text) !important; font-weight: 600; }
+    & .detailsGroupItem a:hover { color: var(--gls-hi) !important; text-decoration: none; }
+
+    /* Minor things: one calm row of small chips */
+    & :is(.itemTags, .itemExternalLinks) { grid-row: 11; margin: 26px 0 0 !important; font-size: 0 !important; display: flex; gap: 0; align-items: center; min-width: 0; }
+    & :is(.itemTags, .itemExternalLinks).hide { display: none !important; }
+    & .itemTags { grid-column: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 60px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 60px), transparent); padding-right: 50px; }
+    & .itemTags::-webkit-scrollbar { display: none; }
+    & .itemExternalLinks { grid-column: 2; justify-content: flex-start; }
+    & .itemTags.hide + .itemExternalLinks { grid-column: 1; }
+    & :is(.itemTags, .itemExternalLinks) a { flex: none; font-size: 0.84rem !important; font-weight: 600; line-height: 1; color: var(--gls-text) !important; background: var(--gls-fill); border-radius: var(--gls-r-pill); padding: 8px 13px !important; margin: 0 7px 0 0 !important; text-decoration: none !important; transition: background var(--gls-fast); }
+    & :is(.itemTags, .itemExternalLinks) a:hover { background: var(--gls-fill2); }
+    & .itemExternalLinks .seerr-link { padding: 6px !important; display: inline-grid; place-items: center; }
+    & .itemExternalLinks .seerr-link img { margin: 0 !important; display: block; }
+
+    /* Full width: awards, achievements, next up, episodes */
+    & .detailPagePrimaryContainer :is(.detailVerticalSection, .collectionItems, .programGuideSection, .seriesRecordingEditor, .je-awards-section) { grid-column: 1 / -1; min-width: 0; }
+    & .je-awards-section { grid-row: 15; } & .seriesRecordingEditor { grid-row: 16; } & #seriesTimerScheduleSection { grid-row: 17; } & .collectionItems { grid-row: 18; } & .nextUpSection { grid-row: 19; } & .programGuideSection { grid-row: 20; } & .detailPagePrimaryContent #listChildrenCollapsible { grid-row: 21; }
+    & .detailPagePrimaryContainer .detailVerticalSection { margin: 34px 0 0; }
+    & .seriesRecordingEditor:empty { display: none; }
+    & .je-awards-section { margin: 18px 0 0 !important; }
+    & #ab-detail-ribbon { grid-row: 14; grid-column: 1 / -1; justify-self: start; }
+
+    /* The background moves with the content: it slides over the fixed picture while scrolling, so text stays readable */
+    & .detailPageWrapperContainer { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--gls-bg) 62%, transparent) 190px, color-mix(in srgb, var(--gls-bg) 95%, transparent) 430px, var(--gls-bg) 560px) !important; }
+    & .detailPageSecondaryContainer { padding-top: 20px !important; }
+}
+}
+@keyframes gls-poster { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* Light: only darken the bottom and bottom left, the subject stays clear */
+:root:not(.layout-mobile) body:has(#itemDetailPage:not(.hide) .btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"], [data-type="BoxSet"], [data-type="Video"])) .backgroundContainer.withBackdrop,
+:root:not(.layout-mobile) #itemDetailPage:has(.btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"], [data-type="BoxSet"], [data-type="Video"])) .itemBackdrop::after {
+    background: radial-gradient(95% 105% at 0% 100%, color-mix(in srgb, var(--gls-bg) 88%, transparent) 18%, color-mix(in srgb, var(--gls-bg) 48%, transparent) 52%, transparent 82%), linear-gradient(0deg, color-mix(in srgb, var(--gls-bg) 60%, transparent), transparent 50%) !important;
+}
+/* Narrow windows: one column */
+@media (max-width: 1050px) {
+    :root:not(.layout-mobile) body #itemDetailPage:not(.hide):has(.btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"], [data-type="BoxSet"], [data-type="Video"])):not(#x#y) {
+        & .detailPagePrimaryContainer { grid-template-columns: minmax(0, 1fr); }
+        & .itemDetailsGroup { grid-column: 1; grid-row: 11; margin-top: 24px; }
+        & .itemTags { grid-row: 12; }
+        & .itemExternalLinks { grid-column: 1; grid-row: 13; margin-top: 10px !important; }
+    }
+}
+/* Plugin strips in the theme's style */
+#ab-detail-ribbon { background: var(--gls-fill) !important; border: 0 !important; border-radius: var(--gls-r-pill) !important; padding: 7px 15px !important; margin: 18px 0 0 !important; width: fit-content !important; max-width: 100%; box-sizing: border-box; font-size: 0.84rem !important; font-weight: 600; color: var(--gls-dim) !important; box-shadow: none !important; }
+.je-awards-section { border: 0 !important; border-radius: 22px !important; background: color-mix(in srgb, var(--gls-s1) 82%, transparent) !important; box-shadow: none !important; overflow: hidden; }
+#itemDetailPage .overview-controls { justify-content: flex-start; text-align: left; }
+/* Below 1000 px Jellyfin shows neither backdrop nor logo: large title, no empty hero */
+@media (max-width: 1000px) {
+    :root:not(.layout-mobile) #itemDetailPage { --gls-hero: 30px !important; }
+    :root:not(.layout-mobile) #itemDetailPage:not(#x) .itemName.parentNameLast { font-size: 2.2rem; font-weight: 820; }
+}
+.je-awards-section, .je-awards-section :is(.je-awards-wordmark, .je-awards-stats, .je-awards-stats *, .je-awards-row-name, .je-awards-row-year, .je-awards-recipients) { color: var(--gls-text) !important; -webkit-text-fill-color: currentColor; text-shadow: none !important; }
+.je-awards-section .je-awards-wordmark { font-family: var(--gls-font) !important; letter-spacing: 0.06em; }
+
+/* Calm loading: plugins add buttons and strips before Jellyfin fills the page. Everything stays hidden until the title is there. */
+#itemDetailPage:not(:has(.nameContainer > *)) :is(.detailPageWrapperContainer, .detailPageWrapperContainer *, .detailLogo) { visibility: hidden !important; }
+/* Whatever plugins add late fades in at the end, so nothing shifts */
+#itemDetailPage .mainDetailButtons .je-spoiler-blur-btn { order: 5; }
+#itemDetailPage .mainDetailButtons .jellyseerr-report-issue-icon { order: 6; }
+#itemDetailPage .mainDetailButtons .jellyseerr-report-issue-icon ~ .jellyseerr-report-issue-icon { display: none !important; }   /* is sometimes added twice */
+#itemDetailPage:has(.nameContainer > *) :is(.mainDetailButtons :is(.jellyseerr-report-issue-icon, .je-spoiler-blur-btn), .je-awards-section, #ab-detail-ribbon, .mediaInfoItem-audioLanguage) { animation: gls-late 0.35s 0.15s ease both; }
+@keyframes gls-late { from { opacity: 0; } to { opacity: 1; } }
+/* Only show the language badge once it contains a language */
+#itemDetailPage .mediaInfoItem-audioLanguage:not(:has(.audio-language-item)) { display: none !important; }
+#itemDetailPage .mediaInfoItem:has(+ .mediaInfoItem-audioLanguage:last-child:not(:has(.audio-language-item)))::after { display: none; }

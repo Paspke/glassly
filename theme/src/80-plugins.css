@@ -1,0 +1,53 @@
+/* ══ 17. PLUGINS ══════════════════════════════════════════════════════════ */
+/* Media Bar: large picture up to below the header, buttons made of clear glass */
+:root { --slideshow-font: var(--gls-font); --slideshow-gutter: var(--gls-side); }
+#slides-container .gradient-overlay { background: linear-gradient(90deg, rgb(6 7 16 / 0.62), rgb(6 7 16 / 0.25) 42%, transparent 70%); }
+#slides-container.layout-marquee .spec-line, #slides-container .info-container { font-family: var(--gls-font); font-size: 0.97rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #fff; }
+#slides-container.layout-marquee .spec-item { border: 0 !important; padding: 0 !important; margin: 0 !important; }
+#slides-container.layout-marquee .spec-item:not(:first-child)::before { content: "·"; margin: 0 0.6em; opacity: 0.7; font-weight: 800; }
+#slides-container.layout-marquee .spec-divider, #slides-container.layout-marquee .spec-item + .spec-cert::before { display: none; }
+#slides-container.layout-marquee .spec-cert { border: 0; padding: 0.12em 0.65em; border-radius: var(--gls-r-pill); background: rgb(255 255 255 / 0.2); font-weight: 700; letter-spacing: 0; }
+#slides-container.layout-marquee .spec-rail { height: 3px; border-radius: 99px; max-width: 200px; overflow: hidden; }
+#slides-container .plot { color: rgb(255 255 255 / 0.86); line-height: 1.5; }
+#slides-container .play-button { border-radius: var(--gls-r-pill); font-weight: 720; padding-inline: 20px 26px; gap: 4px; transition: transform var(--gls-time) var(--gls-spring), background var(--gls-fast); }
+#slides-container :is(.play-button, .detail-button, .favorite-button)::before { font-family: "Glassly Icons", "Material Icons"; }
+#slides-container :is(.detail-button, .favorite-button, .arrow) { background: var(--gls-clear); border: 0; color: #fff; box-shadow: var(--gls-rim); -webkit-backdrop-filter: var(--gls-fx-clear); backdrop-filter: var(--gls-fx-clear); transition: transform var(--gls-time) var(--gls-spring), background var(--gls-fast), opacity var(--gls-fast), visibility var(--gls-fast); }
+#slides-container .favorite-button.favorited { color: var(--gls-spot); }
+#slides-container .ss-chrome { opacity: 1; width: 40px; height: 40px; display: grid; place-items: center; top: 84px; border-radius: 50%; color: #fff; text-shadow: none; background: var(--gls-clear); box-shadow: var(--gls-rim); -webkit-backdrop-filter: var(--gls-fx-clear); backdrop-filter: var(--gls-fx-clear); transition: background var(--gls-fast), transform var(--gls-time) var(--gls-spring); }
+#slides-container .ss-chrome.hide, #slides-container .ss-chrome[hidden] { display: none; }
+#slides-container .ss-chrome i { font-size: 1.3rem; }
+#slides-container .pause-button { right: var(--gls-side); }
+#slides-container .volume-toggle { right: calc(var(--gls-side) + 50px); }
+#slides-container .ss-settings-toggle { right: calc(var(--gls-side) + 100px); }
+@media (hover: hover) {
+    #slides-container :is(.detail-button, .favorite-button, .ss-chrome, .arrow):hover { background: rgb(255 255 255 / 0.26); transform: scale(1.1); }
+    #slides-container .play-button:hover { background: #fff; transform: scale(1.05); }
+}
+#slides-container .dot { border-radius: 99px; }
+.layout-tv #slides-container :is(.detail-button, .favorite-button) { background: rgb(8 9 18 / 0.7); }
+
+/* Extra groups in the header (Jellyfin Enhanced, Achievement Badges) */
+.MuiAppBar-root .je-header-actions-host { background: var(--gls-glass); border-radius: var(--gls-r-pill); box-shadow: var(--gls-float); -webkit-backdrop-filter: var(--gls-fx); backdrop-filter: var(--gls-fx); height: 100%; box-sizing: border-box; display: flex; align-items: center; padding: 0 5px; gap: 2px; margin: 0 !important; }
+.MuiAppBar-root .je-header-actions-host:not(:has(button:not(.hide), img, span)) { display: none; }
+.MuiAppBar-root .je-header-actions-host .paper-icon-button-light { width: 42px !important; height: 42px !important; padding: 0 !important; margin: 0 !important; display: inline-grid; place-items: center; }
+.MuiAppBar-root .je-header-actions-host .je-header-launcher:is([hidden], .hide, [style*="display: none"]) { display: none; }
+#je-header-buttons-group { display: flex; align-items: center; gap: 2px; margin: 0 !important; }
+
+/* Plugin panels and windows: the same glass as Jellyfin's dialogs */
+#jellyfin-enhanced-panel, .je-launcher-panel, .je-bm-library-modal-container, .je-replacement-modal-container, .getavatar-dialog, #getAvatarModal .modal-content, .jellyfin-enhanced-toast {
+    background: var(--gls-glass-thick) !important; color: var(--gls-text) !important; border: 0 !important; border-radius: var(--gls-r-panel) !important; box-shadow: var(--gls-rim), var(--gls-drop) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(1.8) !important; backdrop-filter: blur(24px) saturate(1.8) !important; font-family: var(--gls-font) !important;
+}
+.jellyfin-enhanced-toast { border-radius: var(--gls-r-pill) !important; }
+.je-bm-library-modal-overlay { background: rgb(4 5 12 / 0.45) !important; }
+.je-launcher-panel { padding: 8px !important; }
+.je-launcher-action.emby-button { border-radius: 18px !important; }
+.je-launcher-action.emby-button:hover { background: var(--gls-fill) !important; }
+.je-btn, .je-btn-action, .je-btn-footer, .je-btn-cancel, .je-modal-btn-primary, .je-modal-btn-submit, .je-modal-btn-cancel-alt, .je-bookmark-btn-cancel, #jellyfin-enhanced-panel .je-cat-btn { border-radius: var(--gls-r-pill) !important; border-color: transparent !important; transition: transform var(--gls-time) var(--gls-spring), background var(--gls-fast); }
+:is(.je-btn, .je-btn-action, .je-btn-footer, .je-modal-btn-primary, .je-modal-btn-submit):hover { transform: scale(1.04); }
+.je-modal-btn-primary, .je-modal-btn-submit { background: var(--gls-tint) !important; color: var(--gls-on) !important; }
+.je-input, .je-modal-input { border-radius: var(--gls-r-input) !important; background: var(--gls-fill) !important; }
+.je-tab { border-radius: var(--gls-r-pill) !important; } .je-tab.active { background: var(--gls-fill2) !important; }
+.je-bookmark-item, .je-bookmark-row, .je-duplicate-item, .je-modal-info-box, .je-modal-warning-box, .je-modal-list-container { border-radius: 18px !important; }
+.je-bookmark-item-poster, .je-bookmark-item-placeholder { border-radius: 12px !important; }
+#jellyfin-enhanced-panel kbd { border-radius: 9px; background: var(--gls-fill2); border: 0; }

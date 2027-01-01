@@ -1,0 +1,156 @@
+/* ══ 6. BUTTONS ═══════════════════════════════════════════════════════════ */
+.raised, .fab, a[data-role="button"], .MuiButton-contained, .MuiButton-outlined {
+    position: relative; overflow: hidden; border-radius: var(--gls-r-pill) !important; font-weight: 680 !important; text-transform: none !important; letter-spacing: 0;
+    background: var(--gls-fill); color: var(--gls-text); border: 0; padding: 0.82em 1.5em; box-shadow: none;
+    transition: transform var(--gls-time) var(--gls-spring), box-shadow var(--gls-time), background var(--gls-fast), filter var(--gls-fast);
+}
+.MuiButton-outlined { background: var(--gls-fill); }
+.button-submit, .raised.button-submit, .MuiButton-containedPrimary, .raised.raised-mini.btnPlay { background: var(--gls-btn) !important; color: var(--gls-on) !important; border-color: transparent !important; }
+.button-delete, .raised.button-delete, .MuiButton-containedError { background: #d0304a !important; color: #fff !important; border-color: transparent; }
+@media (hover: hover) {
+    :is(.raised, .fab, .MuiButton-contained, .MuiButton-outlined):not(:disabled):hover { transform: scale(1.03); background: var(--gls-fill2); }
+    :is(.button-submit, .MuiButton-containedPrimary):not(:disabled):hover { background: var(--gls-btn) !important; box-shadow: inset 1px 1.5px 1px -1px rgb(255 255 255 / 0.7), var(--gls-halo) !important; filter: brightness(1.12); }
+}
+:is(.raised, .fab, .MuiButton-contained, .MuiButton-outlined):active { transform: scale(0.97); }
+.raised:focus { background: var(--gls-fill2); }
+:is(.raised, .MuiButton-contained):disabled { opacity: 0.45; }
+.button-flat, .MuiButton-text { border-radius: var(--gls-r-pill); text-transform: none; }
+.button-link { color: var(--gls-hi) !important; }
+.MuiFab-root { background: var(--gls-btn); color: var(--gls-on); box-shadow: var(--gls-halo); }
+
+/* Round icon buttons */
+.paper-icon-button-light { border-radius: 50%; color: var(--gls-text); transition: background var(--gls-fast), color var(--gls-fast), transform var(--gls-time) var(--gls-spring); }
+.paper-icon-button-light > div { display: none; }
+@media (hover: hover) and (pointer: fine) { .paper-icon-button-light:hover:not(:disabled) { background: var(--gls-hover); color: var(--gls-hi); transform: scale(1.1); } }
+.paper-icon-button-light:active:not(:disabled) { transform: scale(0.92); background: var(--gls-hover); color: var(--gls-hi); }
+
+/* ══ 7. FORMS ═════════════════════════════════════════════════════════════ */
+.emby-input, .emby-textarea, .emby-select, .emby-select-withcolor, .MuiFilledInput-root, .MuiOutlinedInput-root {
+    background: var(--gls-fill) !important; color: var(--gls-text) !important; border: 1.5px solid transparent !important; border-radius: var(--gls-r-input) !important;
+    padding: 0.78em 1.05em !important; font-size: 1rem; transition: border-color var(--gls-fast), box-shadow var(--gls-time), background var(--gls-fast);
+}
+.MuiFilledInput-root, .MuiOutlinedInput-root { padding: 0 !important; overflow: hidden; }
+.MuiInputBase-multiline { padding: 27px 14px 12px !important; }
+.MuiFilledInput-root::before, .MuiFilledInput-root::after, .MuiOutlinedInput-notchedOutline { display: none !important; }
+/* Select dropdowns. Firefox only allows colours, Chromium allows full styling (see below) */
+:root:not([data-theme="light"]) select { color-scheme: dark; }
+select option, select optgroup { background-color: var(--gls-s2) !important; color: var(--gls-text) !important; }
+select option:checked { background-color: var(--gls-tint) !important; color: var(--gls-on) !important; }
+/* The same menu for Firefox, created by add-ons/glassly-select-menu.js */
+.gls-menu { position: fixed; inset: auto; margin: 0; padding: 7px; box-sizing: border-box; max-width: min(560px, 92vw); overflow-y: auto; scrollbar-width: thin; border: 0; border-radius: var(--gls-r-panel); color: var(--gls-text); background: color-mix(in srgb, var(--gls-s1) 96%, transparent); box-shadow: var(--gls-float); animation: gls-menu-in var(--gls-fast) var(--gls-ease); }   /* solid: Firefox does not blur here */
+@keyframes gls-menu-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+.gls-menu button { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 10px 14px; margin: 1px 0; border: 0; border-radius: calc(var(--gls-r-panel) - 8px); background: none; color: inherit; font: 560 0.96rem/1.35 var(--gls-font); text-align: left; cursor: pointer; outline: none; transition: background var(--gls-fast); }
+.gls-menu button:is(:focus, :focus-visible) { background: var(--gls-fill); outline: none !important; box-shadow: none !important; }
+.gls-menu button[aria-selected="true"] { background: var(--gls-fill2); }
+.gls-menu button[aria-selected="true"]::after { content: "check"; margin-left: auto; font: 1.2rem/1 "Glassly Icons", "Material Icons"; font-feature-settings: "liga"; }
+.gls-menu button:disabled { opacity: 0.4; cursor: default; }
+.gls-menu-group { padding: 10px 14px 4px; color: var(--gls-dim); font: 650 0.84rem/1.3 var(--gls-font); }
+@supports (appearance: base-select) {
+    select:not([multiple], [size]) { appearance: base-select; display: inline-block; white-space: nowrap; overflow: clip; overflow-clip-margin: content-box; min-height: 0; }
+    #itemDetailPage .detailTrackSelect:not(:disabled) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 62px), transparent calc(100% - 30px)); mask-image: linear-gradient(90deg, #000 calc(100% - 62px), transparent calc(100% - 30px)); }
+    select::picker-icon { display: none; }
+    select:not([multiple], [size])::picker(select) {
+        appearance: base-select; box-sizing: border-box; margin: 8px 0; padding: 7px; min-width: max(anchor-size(width), 220px); max-width: min(560px, 92vw); max-height: min(440px, 62vh); overflow-y: auto; scrollbar-width: thin;
+        border: 0; border-radius: var(--gls-r-panel); color: var(--gls-text); background: var(--gls-glass-thick); box-shadow: var(--gls-float); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+        opacity: 0; transform: translateY(-6px) scale(0.98); transform-origin: top; transition: opacity var(--gls-fast), transform var(--gls-time) var(--gls-ease), overlay var(--gls-fast) allow-discrete, display var(--gls-fast) allow-discrete;
+    }
+    select:open::picker(select) { opacity: 1; transform: none; }
+    @starting-style { select:open::picker(select) { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+    select:not([multiple], [size]) option { display: flex; align-items: center; gap: 10px; min-height: 0; padding: 10px 14px; margin: 1px 0; border-radius: calc(var(--gls-r-panel) - 8px); background: none !important; font: 560 0.96rem/1.35 var(--gls-font); white-space: normal; cursor: pointer; transition: background var(--gls-fast); }
+    select:not([multiple], [size]) option::checkmark { order: 9; margin-left: auto; content: "check"; font: 1.2rem/1 "Glassly Icons", "Material Icons"; font-feature-settings: "liga"; }
+    select:not([multiple], [size]) option:is(:hover, :focus-visible) { background: var(--gls-fill) !important; outline: none; }
+    select:not([multiple], [size]) option:checked { background: var(--gls-fill2) !important; color: var(--gls-text) !important; }
+}
+@media (hover: hover) { :is(.emby-input, .emby-textarea, .emby-select, .MuiFilledInput-root, .MuiOutlinedInput-root):hover { border-color: rgb(var(--gls-rgb) / 0.55) !important; } }
+:is(.emby-input, .emby-textarea, .emby-select-withcolor, .emby-select):focus, :is(.MuiFilledInput-root, .MuiOutlinedInput-root).Mui-focused { border-color: var(--gls-mid) !important; box-shadow: 0 0 0 4px rgb(var(--gls-rgb) / 0.24) !important; }
+.inputLabel, .selectLabel, .textareaLabel, .checkboxListLabel { color: var(--gls-dim) !important; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.45em; }
+.inputLabelFocused, .selectLabelFocused, .textareaLabelFocused { color: var(--gls-hi) !important; }
+.fieldDescription { color: var(--gls-dim); font-size: 0.88rem; padding-top: 0.45em; max-width: 68ch; }
+.selectArrowContainer { color: var(--gls-hi); }
+::placeholder { color: var(--gls-dim); opacity: 0.8; }
+
+/* Switches instead of checkboxes. The knob turns to clear glass while pressed */
+.emby-checkbox-label { --w: 50px; --h: 30px; height: auto !important; min-height: 38px; padding-left: calc(var(--w) + 14px) !important; }
+.emby-checkbox-label .checkboxOutline { left: 0; top: 50%; width: var(--w); height: var(--h); margin-top: calc(var(--h) / -2); border: 0; border-radius: var(--gls-r-pill); background: var(--gls-fill2); overflow: visible; transition: background var(--gls-time); }
+.emby-checkbox-label .checkboxOutline::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: calc(var(--h) * 1.06); height: calc(var(--h) - 5px); border-radius: var(--gls-r-pill); background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); transition: transform var(--gls-time) var(--gls-spring), background var(--gls-fast), box-shadow var(--gls-fast); }
+.emby-checkbox-label .checkboxIcon { display: none !important; }
+.emby-checkbox-label .emby-checkbox:checked + span + .checkboxOutline { background: var(--gls-btn); }
+.emby-checkbox-label .emby-checkbox:checked + span + .checkboxOutline::after { transform: translateX(calc(var(--w) - var(--h) * 1.06 - 5px)); }
+.emby-checkbox-label:active .checkboxOutline::after { scale: 1.28; background: rgb(255 255 255 / 0.22); box-shadow: var(--gls-rim), 0 4px 14px rgb(0 0 0 / 0.3); }
+.emby-checkbox:focus-visible + span + .checkboxOutline { outline: 2px solid var(--gls-hi); outline-offset: 3px; }
+.emby-checkbox[disabled] + span + .checkboxOutline { opacity: 0.45; }
+.itemSelectionPanel .checkboxOutline { border-radius: 50% !important; }
+.MuiCheckbox-root.Mui-checked, .MuiRadio-root.Mui-checked { color: var(--gls-mid); }
+.mdl-radio__outer-circle { border-color: var(--gls-dim) !important; }
+.mdl-radio__inner-circle { background: var(--gls-mid) !important; }
+.MuiSwitch-root { padding: 9px; }
+.MuiSwitch-track { border-radius: 99px; background: var(--gls-s3) !important; opacity: 1 !important; }
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background: var(--gls-mid) !important; }
+.MuiSwitch-thumb { background: #fff; }
+
+/* Sliders: a white knob that turns to glass while dragging */
+.mdl-slider { color: var(--gls-mid) !important; }
+.mdl-slider-background-flex { height: 5px !important; margin-top: -2.5px !important; border-radius: 99px; background: none !important; transition: height var(--gls-fast) var(--gls-ease), margin var(--gls-fast) var(--gls-ease); overflow: hidden; }
+.mdl-slider-background-flex-inner, .mdl-slider-background-upper, .mdl-slider-background-lower { border-radius: 99px; height: 100% !important; }
+.mdl-slider-background-flex-inner { background: rgb(255 255 255 / 0.17); }
+:root[data-theme="light"] :not(.osdControls) > * > .mdl-slider-background-flex-container .mdl-slider-background-flex-inner { background: var(--gls-s3); }
+.mdl-slider-background-upper { background: rgb(255 255 255 / 0.28) !important; }
+.mdl-slider-background-lower { background: var(--gls-grad) !important; }
+.mdl-slider-container:hover .mdl-slider-background-flex { height: 8px !important; margin-top: -4px !important; }
+.mdl-slider::-webkit-slider-thumb { background: #fff !important; width: 26px !important; height: 18px !important; border-radius: 99px !important; border: 0 !important; box-shadow: 0 2px 8px rgb(0 0 0 / 0.35) !important; transition: transform var(--gls-time) var(--gls-spring), background var(--gls-fast); }
+.mdl-slider::-moz-range-thumb { background: #fff !important; width: 26px !important; height: 18px !important; border-radius: 99px !important; border: 0 !important; box-shadow: 0 2px 8px rgb(0 0 0 / 0.35) !important; transition: transform var(--gls-time) var(--gls-spring), background var(--gls-fast); }
+.mdl-slider:active::-webkit-slider-thumb { background: rgb(255 255 255 / 0.2) !important; box-shadow: var(--gls-rim), 0 3px 12px rgb(0 0 0 / 0.35) !important; transform: scale(1.5) !important; }
+.mdl-slider:active::-moz-range-thumb { background: rgb(255 255 255 / 0.2) !important; box-shadow: var(--gls-rim), 0 3px 12px rgb(0 0 0 / 0.35) !important; transform: scale(1.5); }
+.sliderBubble { background: var(--gls-s2) !important; color: var(--gls-text) !important; border-radius: 14px !important; border: 1px solid var(--gls-line); box-shadow: var(--gls-drop); overflow: hidden; }
+.sliderBubbleText { font-weight: 650; }
+.chapterThumbContainer { border-radius: 16px; overflow: hidden; box-shadow: var(--gls-drop); border: 2px solid rgb(255 255 255 / 0.85); }
+.chapterThumbTextContainer { background: linear-gradient(0deg, rgb(5 6 14 / 0.9), transparent) !important; }
+
+/* ══ 8. LISTS ═════════════════════════════════════════════════════════════ */
+.listItem { border: 0 !important; border-radius: 16px; padding-block: 0.45em; margin: 2px 0; transition: background var(--gls-fast), transform var(--gls-time) var(--gls-ease); color: var(--gls-text); }
+.listItem-border { border: 0 !important; }
+.listItemImage { border-radius: 12px !important; }
+.listItemImage-large { border-radius: 16px !important; overflow: hidden; }
+.listItem-indexnumber, .listItem-indexnumberleft { color: var(--gls-dim); font-variant-numeric: tabular-nums; }
+.listItemMediaInfo, .listItem .secondary { color: var(--gls-dim); }
+.listItemBody > .listItemBodyText:first-child { color: var(--gls-text); }
+.listItemMediaInfo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.listItemImageButton { background: var(--gls-btn) !important; color: var(--gls-on) !important; border: 0 !important; opacity: 0.95; }
+@media (hover: hover) { .listItem:hover { background: var(--gls-hover); } .listItem:hover .listItem-indexnumberleft { color: var(--gls-hi); } }
+.listItem:focus { background: var(--gls-hover) !important; box-shadow: inset 0 0 0 2px var(--gls-hi); }
+.playlistIndexIndicatorImage, .listItem .playlistIndexIndicatorImage { border-radius: 12px; }
+
+/* ══ 9. MENUS, DIALOGS, TOASTS ════════════════════════════════════════════ */
+.dialog, .actionSheet, .MuiPopover-paper, .MuiDialog-paper, .MuiAutocomplete-paper {
+    background: var(--gls-glass-thick) !important; color: var(--gls-text);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8) var(--gls-lens); backdrop-filter: blur(24px) saturate(1.8) var(--gls-lens);
+    border: 0 !important; border-radius: var(--gls-r-panel) !important; box-shadow: var(--gls-rim), var(--gls-drop) !important; overflow: hidden;
+}
+.dialog-fullscreen, .dialog.dialog-fullscreen, .actionsheet-fullscreen { border-radius: 0 !important; border: 0 !important; background: var(--gls-bg) !important; }
+.dialogBackdropOpened, .MuiBackdrop-root:not(.MuiBackdrop-invisible) { background: rgb(4 5 12 / 0.42) !important; opacity: 1 !important; }
+.formDialogHeader, .formDialogFooter { background: none !important; box-shadow: none !important; }
+.formDialogHeader:not(.formDialogHeader-clear) { border-bottom: 1px solid var(--gls-line); padding: 12px 16px !important; }
+.formDialogFooter:not(.formDialogFooter-clear) { border-top: 1px solid var(--gls-line); }
+.formDialogHeaderTitle { font-weight: 750; }
+.actionSheetContent { padding: 8px !important; }
+.actionSheetTitle { font-weight: 750; padding: 10px 14px 6px !important; }
+.actionSheetMenuItem, .MuiPopover-paper .MuiMenuItem-root, .MuiAutocomplete-option { border-radius: calc(var(--gls-r-panel) - 8px) !important; margin: 1px 0 !important; font-weight: 560; transition: background var(--gls-fast), color var(--gls-fast), padding var(--gls-time) var(--gls-ease) !important; }
+.MuiMenu-list { padding: 7px; }
+.MuiPopover-paper .MuiMenuItem-root { padding: 9px 14px; }
+.MuiMenuItem-root .MuiListItemIcon-root { color: var(--gls-dim); transition: color var(--gls-fast), transform var(--gls-time) var(--gls-spring); }
+.MuiMenuItem-root.Mui-selected { background: rgb(var(--gls-rgb) / 0.22); }
+.actionsheetMenuItemIcon { color: var(--gls-dim); }
+.actionsheetDivider { background: var(--gls-line); margin: 6px 12px; }
+.actionSheetMenuItem:focus { background: var(--gls-hover) !important; }
+@media (hover: hover) {
+    .actionSheetMenuItem:hover, .MuiPopover-paper .MuiMenuItem-root:hover, .MuiAutocomplete-option:hover { background: var(--gls-fill) !important; }
+    :is(.actionSheetMenuItem, .MuiMenuItem-root):hover :is(.actionsheetMenuItemIcon, .MuiListItemIcon-root) { color: var(--gls-text); }
+}
+.MuiAccordion-root { background: none !important; box-shadow: none; border-radius: 16px !important; }
+.MuiAccordion-root::before { display: none; }
+.MuiTooltip-tooltip { border-radius: 12px; padding: 7px 12px; font-size: 0.82rem; font-weight: 600; background: var(--gls-s3); color: var(--gls-text); }
+.toast, .MuiSnackbarContent-root { background: var(--gls-glass-thick) !important; -webkit-backdrop-filter: var(--gls-fx); backdrop-filter: var(--gls-fx); color: var(--gls-text) !important; border: 0; border-radius: var(--gls-r-pill) !important; padding: 0.95em 1.7em !important; box-shadow: var(--gls-rim), var(--gls-drop); font-weight: 600; }
+.MuiAlert-root { border-radius: 18px; }
+.emby-collapsible-button { border: 0 !important; border-radius: 16px; background: var(--gls-s1); padding: 0.9em 1.1em !important; }
+.collapseContent { background: none !important; }
+.paperList { background: var(--gls-s1); border-radius: 22px; overflow: hidden; padding: 6px; }

@@ -1,0 +1,2 @@
+/* Some of Jellyfin's own themes paint a light box behind the age rating */
+.mediaInfoOfficialRating { background: none !important; color: inherit !important; }

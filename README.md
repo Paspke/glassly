@@ -1,0 +1,195 @@
+<p align="center"><img src="previews/banner.jpg" alt="Glassly, a glass theme for Jellyfin"></p>
+
+<p align="center">
+  <a href="https://jellyfin.org"><img alt="Jellyfin 12" src="https://img.shields.io/badge/Jellyfin-12-7a72f2?logo=jellyfin&logoColor=white"></a>
+  <a href="https://www.jsdelivr.com/package/gh/Paspke/glassly"><img alt="jsDelivr hits" src="https://img.shields.io/jsdelivr/gh/hm/Paspke/glassly?label=jsDelivr&color=6f7bff"></a>
+  <a href="https://github.com/Paspke/glassly/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Paspke/glassly?color=ff7ab8"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-62a8ff"></a>
+</p>
+
+# Glassly
+
+A glass theme for the Jellyfin 12 web client. Floating glass bars, menus and player controls on top of calm, full-size artwork, on desktop, phone and TV. One line to install.
+
+## Key features
+
+- **Glass where it belongs.** Bars, menus, dialogs, buttons and the player are made of glass. Your content is not.
+- **Real refraction.** In Chromium browsers the edge of the glass bends what is behind it, in plain CSS.
+- **Cinematic details pages.** Full-width backdrop, title logo, description and buttons at the bottom left, credits to the right.
+- **Rounded cards with smooth hover.** Cards lift and zoom, records slide out of their album sleeve, people are round.
+- **Six colour worlds.** Every user picks their own in the Jellyfin settings.
+- **Illustrated library covers** for eleven library types, with your library names on them.
+- **Everything included.** Fonts, icons, logo and covers are inside the one CSS file, nothing else is loaded.
+- **Considerate.** Visible keyboard focus, and support for reduced motion, reduced transparency and higher contrast.
+
+## Theme showcase
+
+| Home | Movie |
+|---|---|
+| ![Home](previews/home.jpg) | ![Movie](previews/movie.jpg) |
+| **Library** | **Series** |
+| ![Library](previews/library.jpg) | ![Series](previews/series.jpg) |
+| **Music** | **Album** |
+| ![Music](previews/music.jpg) | ![Album](previews/album.jpg) |
+| **Login** | **Settings** |
+| ![Login](previews/login.jpg) | ![Settings](previews/settings.jpg) |
+
+**Phone**
+
+![Phone](previews/mobile.jpg)
+
+**Colour worlds**
+
+![Colour worlds](previews/colours.jpg)
+
+**Library covers**
+
+![Library covers](previews/covers.jpg)
+
+## How to install this theme?
+
+Paste this line into the custom CSS box:
+
+```css
+@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly.css");
+```
+
+- **For everyone on your server:** Dashboard > Branding > Custom CSS code, then save.
+- **Only for you:** Settings > Display > Custom CSS code, then save.
+
+Remove other themes first. Reload with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>.
+
+<details>
+<summary>Without the illustrated library covers</summary>
+
+```css
+@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly-no-covers.css");
+```
+</details>
+
+<details>
+<summary>Without a CDN</summary>
+
+Copy the whole content of [`theme/glassly.css`](theme/glassly.css) into the custom CSS box. Updates are then up to you.
+</details>
+
+<details>
+<summary>Stay on one version</summary>
+
+Replace `@main` with a release tag, for example `@v1.0.0`. `@main` always gives you the latest version.
+</details>
+
+## How to customise this theme?
+
+Put these below the `@import` line.
+
+### 1. Colour worlds
+
+Every user chooses under Settings > Display > Theme:
+
+| Jellyfin theme | Colour world |
+|---|---|
+| Dark | Indigo |
+| Light | Daylight |
+| Apple TV | Ruby |
+| Blue Radiance | Deep Sea |
+| Purple Haze | Neon Rain |
+| WMC | Amber |
+
+### 2. Your own logo
+
+```css
+:root:root {
+  --gls-logo: url("https://example.com/my-logo.svg");
+  --gls-logo-ratio: 4;        /* width divided by height */
+  --gls-logo-size: 2.15rem;   /* height in the header */
+}
+```
+
+### 3. Shape, blur and motion
+
+```css
+:root:root {
+  --gls-r-card: 18px;         /* corner radius of cards */
+  --gls-r-panel: 26px;        /* corner radius of menus and dialogs */
+  --gls-blur: 14px;           /* blur of bars and menus */
+  --gls-blur-clear: 3px;      /* blur of the clear glass on top of pictures */
+  --gls-lift: 1;              /* cards lift on hover, 0 = off */
+  --gls-card-time: 0.7s;      /* length of the card animation, higher = calmer */
+}
+```
+
+### 4. Turn off refraction
+
+For slow graphics hardware:
+
+```css
+:root:root:root { --gls-lens: brightness(1); }
+```
+
+### 5. Your own library covers
+
+Anime, manga and comics libraries are recognised by their name or folder. Every cover can be replaced:
+
+```css
+:root {
+  --gls-cover-movies: url("https://example.com/movies.jpg");
+}
+```
+
+Available: `movies`, `shows`, `anime`, `collections`, `live-tv`, `books`, `manga`, `comics`, `music`, `music-videos`, `playlists`.
+
+### 6. Login background
+
+Dashboard > Branding: turn on the splash screen and upload [`assets/branding/glassly-login.jpg`](assets/branding/glassly-login.jpg), or any other picture.
+
+### 7. Favicon
+
+CSS cannot change the favicon. Two ways, one is enough:
+
+- **Plugin:** install [JavaScript Injector](https://github.com/n00bcodr/Jellyfin-JavaScript-Injector), add a script with the content of [`assets/favicon/glassly-favicon.js`](assets/favicon/glassly-favicon.js) and enable it.
+- **Docker:** mount the files as shown in [`docker-compose.example.yml`](assets/favicon/docker-compose.example.yml). This also changes the icon of the installed web app.
+
+### 8. Themed select menus in Firefox
+
+Chromium browsers show the select menus (audio, subtitles, settings) in the theme's look on their own. Firefox does not allow that in CSS. If you want it there too, add [`add-ons/glassly-select-menu.js`](add-ons/glassly-select-menu.js) with the JavaScript Injector plugin.
+
+## Compatibility
+
+| | |
+|---|---|
+| **Jellyfin** | Made for and tested with 12.4, in the new layout. Versions before 12 are not supported. |
+| **Chrome, Edge, other Chromium browsers** | Everything, including refraction. |
+| **Firefox** | Everything except refraction, which becomes plain frosted glass. |
+| **Safari** | Not tested. |
+| **Apps** | Works in apps that show the web client. Native apps like Swiftfin or Jellyfin for Android TV do not load CSS. |
+| **Plugins** | [Media Bar](https://github.com/IAmParadox27/jellyfin-plugin-media-bar), [Jellyfin Enhanced](https://github.com/n00bcodr/Jellyfin-Enhanced) and Achievement Badges are styled to match. |
+| **Admin dashboard** | Keeps Jellyfin's own look. |
+
+## Troubleshooting
+
+1. **Nothing changed, or an old version shows up.** Reload with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>. In apps, sign out and in again. The CDN can take up to 12 hours to pick up a new version from `@main`.
+2. **The details page shows a poster instead of a large picture.** Turn on Settings > Display > Backdrops. Every user sets this for themselves. Items without a backdrop show their poster at the top right.
+3. **It stutters.** Turn off refraction (see above), or lower `--gls-blur`.
+4. **Something overlaps or looks broken.** Remove other custom CSS first. If it is still there, open an issue with a screenshot, your Jellyfin version and your browser.
+
+## Contributing
+
+The theme lives in [`theme/src`](theme/src), one file per area. `theme/glassly.css` is built from it, so please do not edit it directly.
+
+```bash
+pip install -r tools/requirements.txt
+python tools/build_theme.py
+```
+
+Logo, icons and the login background are drawn by `tools/build_logo.py`, `tools/build_favicon.py` and `tools/build_branding.py`. These also need `playwright install chromium`.
+
+Found a bug or have an idea? Open an issue.
+
+## Credits
+
+- Font: [Figtree](https://github.com/erikdkennedy/figtree) by Erik Kennedy, [SIL OFL 1.1](assets/fonts/OFL.txt)
+- Icons: [Material Icons Round](https://github.com/google/material-design-icons) by Google, [Apache 2.0](theme/fonts/LICENSE-MaterialIcons.txt)
+- Screenshots show *Sintel*, *Big Buck Bunny*, *Tears of Steel*, *Elephants Dream* and *Cosmos Laundromat*, © Blender Foundation, [CC BY](https://creativecommons.org/licenses/by/4.0/), and film posters in the public domain.
+
+Glassly is an independent project and is not affiliated with Jellyfin. Released under the [MIT License](LICENSE).

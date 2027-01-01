@@ -1,0 +1,75 @@
+/* ══ 13. LIVE TV ══════════════════════════════════════════════════════════ */
+.tvGuideHeader { background: none !important; }
+.guide-channelTimeslotHeader, .timeslotHeader, .channelsContainer { background: none !important; border: 0 !important; }
+.guide-headerTimeslots, .guideHeaderDateSelection { border: 0 !important; }
+.timeslotHeader { color: var(--gls-dim); font-weight: 650; font-variant-numeric: tabular-nums; }
+.guide-date-tab-button { line-height: 1.25; }
+.guideDateTabs { text-align: center; }
+.guide-channelHeaderCell, .programCell { border: 0 !important; background-clip: padding-box !important; }
+.guide-channelHeaderCell { background: color-mix(in srgb, var(--gls-s2) 88%, transparent) !important; border-radius: 18px !important; margin: 0 8px 8px 0 !important; font-weight: 650; height: 62px !important; transition: background var(--gls-fast), color var(--gls-fast); }
+.channelPrograms { border: 0 !important; height: 62px !important; margin: 0 0 8px !important; contain: none; }
+.programCell { top: 0 !important; bottom: 0 !important; background: var(--gls-s1) padding-box !important; border-radius: 18px !important; border-right: 6px solid transparent !important; transition: background var(--gls-fast), color var(--gls-fast), box-shadow var(--gls-time); font-weight: 560; color: var(--gls-text); }
+.programCell-active { background: color-mix(in srgb, var(--gls-mid) 26%, var(--gls-s1)) padding-box !important; }
+.guideProgramName { padding-left: 14px !important; }
+.guideProgramSecondaryInfo { padding-left: 14px; color: var(--gls-dim); }
+@media (hover: hover) { .programCell:hover { background: var(--gls-s3) padding-box !important; color: var(--gls-hi); } .guide-channelHeaderCell:hover { background: var(--gls-s3) !important; color: var(--gls-hi); } }
+.programCell:focus, .guide-channelHeaderCell:focus { background: var(--gls-btn) padding-box !important; color: var(--gls-on) !important; }
+.guide-currentTimeIndicatorDot { background: var(--gls-spot) !important; }
+.liveTvProgram, .newTvProgram, .premiereTvProgram, .mediaInfoProgramAttribute { border-radius: var(--gls-r-pill) !important; padding: 2px 10px !important; font-weight: 700; }
+.liveTvProgram { background: var(--gls-spot) !important; color: #fff; }
+.homeLibraryButton { border-radius: var(--gls-r-pill); }
+
+/* ══ 14. SEARCH ═══════════════════════════════════════════════════════════ */
+.searchFields, .searchFieldsInner { max-width: 860px; margin-inline: auto; }
+.searchFields .emby-input { border-radius: var(--gls-r-pill) !important; padding: 0.95em 1.6em; font-size: 1.18rem; font-weight: 560; }
+.searchFields .searchfields-icon, .searchfields-icon { color: var(--gls-hi); font-size: 1.8rem; align-self: center; margin: 0 12px 0 0 !important; padding: 0 !important; }
+.searchFieldsInner { align-items: center; }
+.searchFieldsInner .inputContainer { margin: 0; display: flex; }
+.searchFields .inputLabel { position: absolute; }
+.searchSuggestions .button-link, .searchSuggestionsList a { display: inline-block; background: var(--gls-s2); color: var(--gls-text) !important; border-radius: var(--gls-r-pill); padding: 8px 18px !important; margin: 5px !important; font-weight: 600; transition: transform var(--gls-time) var(--gls-spring), background var(--gls-fast); }
+.searchSuggestionsList > div, .searchSuggestions .itemsContainer > div { display: inline-block; }
+.searchSuggestions .button-link:hover, .searchSuggestionsList a:hover { background: var(--gls-btn); color: var(--gls-on) !important; transform: scale(1.05); text-decoration: none; }
+
+/* ══ 15. SETTINGS PAGES ═══════════════════════════════════════════════════ */
+#myPreferencesMenuPage .readOnlyContent, .userPreferencesPage .readOnlyContent { max-width: 980px; }
+#myPreferencesMenuPage .verticalSection { background: var(--gls-s1); border-radius: var(--gls-r-panel); padding: 6px; margin: 0 0 46px; position: relative; }
+#myPreferencesMenuPage .verticalSection > .sectionTitle { position: absolute; top: -36px; left: 14px; margin: 0; font-size: 1.05rem; color: var(--gls-dim); }
+#myPreferencesMenuPage .verticalSection:first-child { margin-top: 44px; }
+#myPreferencesMenuPage .verticalSection > a { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: calc(var(--gls-r-panel) - 6px); transition: background var(--gls-fast); }
+#myPreferencesMenuPage .verticalSection > a.hide { display: none !important; }
+#myPreferencesMenuPage .listItem { margin: 0; padding: 9px 14px 9px 10px !important; background: none !important; }
+#myPreferencesMenuPage .listItem::after { content: "chevron_right"; font: 1.4rem/1 "Glassly Icons", "Material Icons"; font-feature-settings: "liga"; color: var(--gls-dim); opacity: 0.6; transition: transform var(--gls-time) var(--gls-spring); }
+#myPreferencesMenuPage .listItemIcon { width: 38px !important; height: 38px !important; border-radius: 11px !important; display: grid; place-items: center; background: var(--c, #6a61ee); color: #fff; font-size: 1.35rem; margin: 0 8px 0 0 !important; padding: 0 !important; flex: none; box-shadow: inset 1px 1.5px 1px -1px rgb(255 255 255 / 0.6); transition: transform var(--gls-time) var(--gls-spring); }
+#myPreferencesMenuPage .listItemBodyText { font-weight: 600; }
+#myPreferencesMenuPage a:nth-of-type(7n + 1) { --c: #5f6fe8; } #myPreferencesMenuPage a:nth-of-type(7n + 2) { --c: #1f9d63; } #myPreferencesMenuPage a:nth-of-type(7n + 3) { --c: #2b86e0; } #myPreferencesMenuPage a:nth-of-type(7n + 4) { --c: #e07b1f; } #myPreferencesMenuPage a:nth-of-type(7n + 5) { --c: #dc3a50; } #myPreferencesMenuPage a:nth-of-type(7n + 6) { --c: #8b4fd6; } #myPreferencesMenuPage a:nth-of-type(7n) { --c: #6b7085; }
+@media (hover: hover) { #myPreferencesMenuPage .verticalSection > a:hover { background: var(--gls-fill); } #myPreferencesMenuPage a:hover .listItemIcon { transform: scale(1.1); } #myPreferencesMenuPage a:hover .listItem::after { transform: translateX(4px); } }
+/* Forms as grouped surfaces */
+:is(#displayPreferencesPage, #homeScreenPreferencesPage, #playbackPreferencesPage, #subtitlePreferencesPage, #controlsPreferencesPage, #quickConnectPreferencesPage, .userPreferencesPage) form { background: var(--gls-s1); border-radius: 30px; padding: 26px 28px 20px; box-sizing: border-box; }
+.button-submit.block { border-radius: var(--gls-r-pill); }
+.userImage, #image.userImage, .imagePlaceHolder { border-radius: 50% !important; overflow: hidden; }
+.viewEdit, .homeScreenSectionsList .listItem { background: var(--gls-s2); border-radius: 16px; }
+
+#userProfilePage .readOnlyContent { width: min(804px, 100%) !important; margin: 10px auto 26px !important; align-items: center; gap: 10px; }
+#userProfilePage .imagePlaceHolder { width: 132px !important; height: 132px !important; background: var(--gls-tint); flex: none; box-shadow: var(--gls-rim); } #userProfilePage .imagePlaceHolder > * { width: 100% !important; height: 100% !important; }
+#userProfilePage .updatePasswordForm { width: min(804px, 100%) !important; margin: 0 auto 28px !important; }
+#userProfilePage .username { font-size: 1.9rem; font-weight: 800; text-align: start; }
+
+/* ══ 16. LOGIN ════════════════════════════════════════════════════════════ */
+body:has(#loginPage:not(.hide)) .backgroundContainer.withBackdrop { background: radial-gradient(90vw 90vh at 50% 46%, color-mix(in srgb, var(--gls-bg) 20%, transparent), color-mix(in srgb, var(--gls-bg) 38%, transparent) 60%, color-mix(in srgb, var(--gls-bg) 70%, transparent)) !important; }
+body:has(#loginPage:not(.hide)) .MuiAppBar-root { visibility: hidden; }
+#loginPage { display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 90px); box-sizing: border-box; padding: 96px 18px 30px !important; }
+#loginPage.hide { display: none !important; }
+#loginPage > .padded-left { width: min(430px, 100%); margin: 0 !important; padding: 34px 34px 26px !important; box-sizing: border-box; background: var(--gls-glass); border-radius: 38px; -webkit-backdrop-filter: var(--gls-fx); backdrop-filter: var(--gls-fx); box-shadow: var(--gls-rim), var(--gls-drop); animation: gls-rise 0.6s var(--gls-ease); }
+#loginPage > .padded-left:has(.visualLoginForm:not(.hide)) { width: min(720px, 100%); }
+@keyframes gls-rise { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+#loginPage :is(.manualLoginForm, .visualLoginForm, .readOnlyContent) { width: 100% !important; max-width: none !important; margin: 0 !important; }
+#loginPage .sectionTitle { text-align: center; font-size: 1.6rem; font-weight: 800; margin: 0 0 20px; }
+#loginPage .emby-button.block { margin: 10px 0 0 !important; width: 100%; }
+#loginPage .button-submit { height: 54px; font-size: 1.05rem; }
+#loginPage .loginDisclaimer { text-align: center; color: var(--gls-dim); }
+#loginPage::before { content: ""; position: absolute; top: 1.8em; left: 2.2em; height: 3.4em; aspect-ratio: var(--gls-logo-ratio); background: var(--gls-logo) center / contain no-repeat; }
+#divUsers .card { width: 140px !important; }
+#divUsers .cardScalable { border-radius: 50%; }
+#divUsers .cardBox, #divUsers .cardFooter, #divUsers .visualCardBox { background: none !important; border: 0; text-align: center; overflow: visible; }
+#divUsers .cardText { text-align: center !important; }
+@media (max-width: 40em) { #loginPage::before { height: 2.8em; left: 50%; transform: translateX(-50%); } #loginPage > .padded-left { padding: 26px 20px 20px !important; border-radius: 30px; } }

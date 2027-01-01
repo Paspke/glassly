@@ -1,0 +1,98 @@
+/* ══ 10. DETAILS PAGE ═════════════════════════════════════════════════════ */
+:root:not(.layout-mobile) #itemDetailPage { --gls-hero: 30px; --gls-poster: clamp(190px, 19vw, 310px); position: relative; }
+:root:not(.layout-mobile) #itemDetailPage .itemBackdrop {
+    position: absolute; top: calc(-1 * (var(--gls-bar) + var(--gls-bar-gap) + 14px)); left: 0; right: 0; height: min(86vh, 62vw); background-size: cover !important; background-position: center 18% !important; background-attachment: scroll !important; margin: 0;
+    -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent); mask-image: linear-gradient(180deg, #000 42%, transparent);
+}
+/* Backdrops on: Jellyfin puts the picture behind the whole page */
+body:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop { background: linear-gradient(90deg, color-mix(in srgb, var(--gls-bg) 84%, transparent), color-mix(in srgb, var(--gls-bg) 34%, transparent) 58%, transparent), linear-gradient(180deg, transparent 18%, color-mix(in srgb, var(--gls-bg) 92%, transparent) 78%) !important; }
+#itemDetailPage .itemBackdrop:not([style*="url"]) { display: none; }
+#itemDetailPage .itemBackdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--gls-bg) 86%, transparent), color-mix(in srgb, var(--gls-bg) 30%, transparent) 55%, transparent), linear-gradient(0deg, var(--gls-bg), transparent 55%); }
+:root:not(.layout-mobile) #itemDetailPage .detailPageWrapperContainer { background: none !important; position: relative; border: 0; margin: 0; }
+:root:not(.layout-mobile) #itemDetailPage .detailPagePrimaryContainer {
+    display: grid !important; grid-template-columns: var(--gls-poster) minmax(0, 1fr); column-gap: clamp(26px, 3.4vw, 58px); align-items: start; grid-template-rows: auto 1fr;
+    padding: var(--gls-hero) var(--gls-side) 0 !important; position: relative; background: none !important;
+}
+:root:not(.layout-mobile) #itemDetailPage:has(.detailImageContainer .backdropCard) { --gls-poster: clamp(260px, 27vw, 440px); }
+:root:not(.layout-mobile) #itemDetailPage:has(.detailImageContainer .squareCard) { --gls-poster: clamp(220px, 22vw, 340px); }
+:root:not(.layout-mobile) #itemDetailPage .detailImageContainer { grid-column: 1; grid-row: 1 / span 2; position: static !important; width: auto !important; margin: 0 !important; }
+:root:not(.layout-mobile) #itemDetailPage .detailImageContainer .card { position: sticky !important; top: 96px !important; left: auto !important; width: 100% !important; max-width: none !important; margin: 0 !important; transform: none !important; }
+#itemDetailPage .detailImageContainer .cardBox { margin: 0 !important; }
+#itemDetailPage .detailImageContainer .cardScalable { border-radius: 24px; box-shadow: 0 30px 70px rgb(var(--gls-shade) / 0.55); }
+#itemDetailPage .detailImageContainer .card:hover .cardBox { transform: none; }
+:root:not(.layout-mobile) #itemDetailPage .detailRibbon { grid-column: 2; grid-row: 1; position: static !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; display: block !important; }
+:root:not(.layout-mobile) #itemDetailPage .detailPagePrimaryContent { grid-column: 2; grid-row: 2; padding: 0 !important; margin: 0 !important; }
+#itemDetailPage .infoWrapper { width: auto !important; padding: 0 !important; margin: 0 !important; }
+#itemDetailPage .itemName.infoText { font-size: clamp(2rem, 3.5vw, 3.5rem); font-weight: 820; letter-spacing: -0.035em; line-height: 1.04; margin: 0; white-space: normal; text-wrap: balance; }
+#itemDetailPage .itemName:not(.parentNameLast, .parentName) { font-size: clamp(1.5rem, 2.2vw, 2.1rem); }
+#itemDetailPage .nameContainer > * { margin: 0 0 4px !important; padding: 0 !important; }
+:root:not([data-theme="light"], .layout-mobile, .layout-tv) #itemDetailPage:has(.detailLogo:not(.hide)) .itemName.parentNameLast { font-size: 1.5rem; letter-spacing: -0.015em; font-weight: 700; }
+#itemDetailPage .parentName { font-size: 1.15rem; font-weight: 600; color: var(--gls-dim); letter-spacing: 0; line-height: 1.35; }
+#itemDetailPage .parentName a { color: inherit; }
+/* The film's logo instead of its title */
+:root:not(.layout-mobile) #itemDetailPage .detailLogo { position: absolute !important; z-index: 1; left: calc(var(--gls-side) + var(--gls-poster) + clamp(26px, 3.4vw, 58px)) !important; right: auto !important; top: calc(var(--gls-hero) - 168px) !important; width: min(38vw, 480px) !important; height: 150px !important; margin: 0; background-position: left bottom !important; background-size: contain !important; filter: drop-shadow(0 6px 24px rgb(0 0 0 / 0.55)); }
+
+.itemMiscInfo { gap: 8px; flex-wrap: wrap; align-items: center; color: var(--gls-text); font-weight: 600; font-size: 0.95rem; }
+.itemMiscInfo-primary { margin-top: 14px !important; }
+.mediaInfoItem { margin: 0 !important; }
+#itemDetailPage .itemMiscInfo-primary { gap: 6px 0; }
+#itemDetailPage .itemMiscInfo-primary .mediaInfoItem { display: inline-flex; align-items: center; gap: 4px; line-height: 1.5; font-size: 1rem; }
+#itemDetailPage .itemMiscInfo-primary .mediaInfoItem:not(:last-child)::after { content: "·"; margin: 0 9px 0 5px; color: var(--gls-dim); font-weight: 800; }
+#itemDetailPage .itemMiscInfo-primary .mediaInfoOfficialRating { border: 0 !important; padding: 0 !important; }
+#itemDetailPage .itemMiscInfo-primary .mediaInfoItem:empty { display: none; }
+.mediaInfoCriticRating { background-size: 1.15em !important; }
+#itemDetailPage .itemMiscInfo-primary .mediaInfoCriticRating { padding-left: 1.6em !important; background-position: left center !important; }
+.starIcon { color: #ffc24b !important; }
+.mediaInfoOfficialRating { border-radius: 9px !important; border: 1.5px solid var(--gls-dim) !important; }
+
+/* A large play pill, everything else as circles */
+#itemDetailPage .mainDetailButtons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 6px !important; padding: 0 !important; font-size: 1rem; }
+#itemDetailPage .mainDetailButtons .detailButton { width: 52px; height: 52px; min-width: 52px; border-radius: 50% !important; padding: 0 !important; margin: 0 !important; display: inline-grid; place-items: center; background: var(--gls-glass); border: 0; box-shadow: var(--gls-rim); color: var(--gls-text); transition: transform var(--gls-time) var(--gls-spring), background var(--gls-fast), box-shadow var(--gls-time), color var(--gls-fast); -webkit-backdrop-filter: var(--gls-fx); backdrop-filter: var(--gls-fx); }
+#itemDetailPage .mainDetailButtons .detailButton.hide { display: none !important; }
+#itemDetailPage .detailButton-icon { font-size: 1.55rem; transition: transform var(--gls-time) var(--gls-spring); }
+#itemDetailPage .mainDetailButtons > .btnPlay { width: auto; min-width: 160px; height: 58px; border-radius: var(--gls-r-pill) !important; padding: 0 30px 0 22px !important; background: var(--gls-btn); color: var(--gls-on); -webkit-backdrop-filter: none; backdrop-filter: none; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; font-weight: 750; font-size: 1.1rem; box-shadow: inset 1px 1.5px 1px -1px rgb(255 255 255 / 0.65), 0 8px 24px rgb(var(--gls-shade) / 0.3); }
+#itemDetailPage .mainDetailButtons > .btnPlay .detailButton-icon { font-size: 2rem; color: inherit; }
+#itemDetailPage .mainDetailButtons > .btnPlay::after { content: attr(title); }
+@media (hover: hover) {
+    #itemDetailPage .mainDetailButtons .detailButton:hover { transform: scale(1.1); background: color-mix(in srgb, var(--gls-text) 24%, transparent); }
+    #itemDetailPage .mainDetailButtons > .btnPlay:hover { background: var(--gls-btn); color: var(--gls-on); filter: brightness(1.13); transform: scale(1.04); }
+    #itemDetailPage .detailButton:hover .favorite { animation: gls-heart 0.7s var(--gls-ease); }
+    #itemDetailPage .btnShuffle:hover .detailButton-icon { transform: rotate(180deg); }
+}
+@keyframes gls-heart { 0%, 60%, 100% { transform: scale(1); } 25% { transform: scale(1.3); } 45% { transform: scale(0.94); } 75% { transform: scale(1.14); } }
+.playstatebutton-played .detailButton-icon { color: var(--gls-hi) !important; }
+
+/* Text, tracks, credits */
+#itemDetailPage .detailSection { display: flex; flex-direction: column; gap: 18px; margin: 14px 0 0; }
+#itemDetailPage .tagline { font-size: 1.22rem; font-weight: 650; color: var(--gls-hi); margin: 4px 0 10px; }
+#itemDetailPage .overview { max-width: 74ch; font-size: 1.06rem; line-height: 1.62; color: var(--gls-text); margin: 0; }
+#itemDetailPage .overview p { margin: 0; }
+#itemDetailPage .overview-expand, .overview-controls a { color: var(--gls-hi); font-weight: 650; }
+#itemDetailPage .trackSelections { display: flex; flex-wrap: wrap; gap: 10px; order: 2; max-width: none !important; margin: 0 !important; width: auto !important; }
+#itemDetailPage .trackSelectionFieldContainer { display: flex; align-items: center; margin: 0 !important; background: var(--gls-fill); border: 1.5px solid transparent; border-radius: var(--gls-r-pill); padding: 2px 8px 2px 16px; max-width: 100%; position: relative; transition: border-color var(--gls-fast); }
+#itemDetailPage .trackSelectionFieldContainer.hide { display: none !important; }
+#itemDetailPage .trackSelectionFieldContainer:hover { border-color: rgb(var(--gls-rgb) / 0.6); }
+#itemDetailPage .trackSelectionFieldContainer .selectLabel { flex: none !important; width: auto; margin: 0 8px 0 0 !important; white-space: nowrap; }
+#itemDetailPage .detailTrackSelect { background: none !important; border: 0 !important; box-shadow: none !important; padding: 7px 30px 7px 4px !important; font-weight: 620; width: auto !important; max-width: 340px; text-overflow: ellipsis; }
+#itemDetailPage .detailTrackSelect:disabled { opacity: 1; padding-right: 8px !important; color: var(--gls-text) !important; }
+#itemDetailPage .trackSelectionFieldContainer .selectArrowContainer { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); margin: 0 !important; pointer-events: none; }
+#itemDetailPage .itemDetailsGroup { order: 3; display: flex; flex-direction: column; gap: 7px; padding: 0; }
+#itemDetailPage .detailsGroupItem { display: flex; gap: 12px; margin: 0; }
+#itemDetailPage .detailsGroupItem .label { color: var(--gls-dim); flex: 0 0 110px; font-weight: 500; }
+#itemDetailPage .detailsGroupItem .content a { font-weight: 620; border-radius: 8px; transition: color var(--gls-fast); }
+#itemDetailPage .detailsGroupItem .content a:hover { color: var(--gls-hi); text-decoration: none; }
+:root:not(.layout-mobile) #itemDetailPage .detailPageSecondaryContainer { padding: 34px var(--gls-side) 90px !important; background: none; }
+#itemDetailPage .detailVerticalSection { margin-bottom: 18px; }
+#itemDetailPage .infoText { text-shadow: none; color: var(--gls-text); }
+/* Film logos are mostly white: the light theme shows a large title instead */
+:root[data-theme="light"] #itemDetailPage .detailLogo { display: none !important; }
+
+/* Episode list: calm, solid tiles (content is never glass) */
+#itemDetailPage .detailVerticalSection .listItem:has(.listItemImage-large) { background: color-mix(in srgb, var(--gls-s1) 88%, transparent); border-radius: 26px; padding: 10px; margin-bottom: 10px; }
+@media (hover: hover) { #itemDetailPage .detailVerticalSection .listItem:has(.listItemImage-large):hover { transform: scale(1.012); background: var(--gls-s2); } }
+#itemDetailPage .detailVerticalSection .listItemBody { padding-inline: 20px; }
+#itemDetailPage .detailVerticalSection .listItem-bottomoverview { color: var(--gls-dim); line-height: 1.5; }
+
+/* Fixed hero height, so nothing jumps when the backdrop finishes loading */
+:root:not(.layout-mobile, .layout-tv, [data-theme="light"]) #itemDetailPage:has(.detailLogo:not(.hide)) { --gls-hero: 190px; }
+#itemDetailPage .detailPagePrimaryContent :is(.padded-left, .padded-right) { padding-inline: 0 !important; }

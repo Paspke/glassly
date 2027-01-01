@@ -1,0 +1,86 @@
+/* ══ 4. HEADER: floating glass groups ════════════════════════════════════
+   Logo on its own; navigation, tools and profile as separate groups */
+.MuiAppBar-root {
+    background: none !important; box-shadow: none !important; backdrop-filter: none !important; border: 0 !important;
+    padding: calc(var(--gls-bar-gap) + var(--gls-safe, 0px)) var(--gls-side) 0 !important;
+    pointer-events: none; gap: 8px; display: flex; flex-direction: column;
+}
+.MuiAppBar-root::before {          /* Scroll edge: content gets softer and darker below the bar */
+    content: ""; position: absolute; inset: 0 0 -28px; z-index: -1;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--gls-bg) 78%, transparent), transparent);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent); mask-image: linear-gradient(180deg, #000 45%, transparent);
+}
+body:has(#itemDetailPage:not(.hide)) .MuiAppBar-root::before { background: linear-gradient(180deg, color-mix(in srgb, var(--gls-bg) 45%, transparent), transparent); }
+.MuiAppBar-root > .MuiToolbar-root { width: 100%; min-height: var(--gls-bar); height: var(--gls-bar); box-sizing: border-box; padding: 0 !important; gap: 10px; background: none; }
+.MuiAppBar-root > .MuiToolbar-root > * { pointer-events: auto; }
+
+/* Glass groups */
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root:has(> :nth-child(2))::before,
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:not(:empty),
+.MuiAppBar-root .MuiButtonGroup-text {
+    background: var(--gls-glass); border-radius: var(--gls-r-pill); box-shadow: var(--gls-float);
+    -webkit-backdrop-filter: var(--gls-fx); backdrop-filter: var(--gls-fx);
+}
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root { position: relative; isolation: isolate; height: 100%; padding-right: 5px; flex: 0 1 auto; gap: 1px; align-items: center; }
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiStack-root::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 calc(var(--gls-logo-width) + 20px); }
+.MuiAppBar-root .MuiStack-root > .MuiButton-root:has(.MuiButton-startIcon > img) { width: var(--gls-logo-width); padding: 0 !important; margin-right: 25px !important; justify-content: flex-start; background: none !important; }
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root { flex: 0 0 auto; margin: 0; height: 100%; box-sizing: border-box; padding: 0 6px; display: flex; align-items: center; gap: 2px; }
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:not(.MuiBox-root ~ .MuiBox-root) { margin-left: auto; }
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiBox-root:last-child:has(.MuiAvatar-root) { padding: 5px; }
+/* Match the spacer below the bar */
+.MuiAppBar-root + div[aria-hidden="true"] { height: calc(var(--gls-bar) + var(--gls-bar-gap) + 14px + var(--gls-safe, 0px)) !important; min-height: 0 !important; overflow: hidden; }
+.MuiAppBar-root:has(> .MuiToolbar-root:nth-child(2)) + div[aria-hidden="true"] { height: calc(var(--gls-bar) + var(--gls-bar-gap) + 74px + var(--gls-safe, 0px)) !important; }
+.MuiAppBar-root:not(:has(> .MuiToolbar-root)) { padding: 0 !important; }
+.MuiAppBar-root:not(:has(> .MuiToolbar-root))::before { display: none; }
+.MuiAppBar-root:not(:has(> .MuiToolbar-root)) + div[aria-hidden="true"] { height: 0 !important; }
+
+/* Tabs: the selection is a brighter piece of glass, only the icon is coloured */
+.MuiAppBar-root .MuiButton-text { border-radius: var(--gls-r-pill); padding: 0 15px; height: 42px; min-width: 0; color: var(--gls-text); font-weight: 600; font-size: 0.94rem; text-transform: none; margin: 0; white-space: nowrap; transition: background var(--gls-fast), box-shadow var(--gls-time); }
+.MuiAppBar-root .MuiButton-text .MuiButton-startIcon { margin: 0 7px 0 0; transition: transform var(--gls-time) var(--gls-spring), color var(--gls-fast); }
+.MuiAppBar-root .MuiButton-text .MuiSvgIcon-root { font-size: 1.15rem; }
+.MuiAppBar-root .MuiButton-textPrimary, .MuiAppBar-root .MuiButton-text[aria-current="page"] { background: var(--gls-fill2); box-shadow: inset 1px 1.5px 1px -1px rgb(255 255 255 / 0.4); }
+.MuiAppBar-root .MuiButton-textPrimary .MuiButton-startIcon { color: var(--gls-hi); }
+@media (hover: hover) {
+    .MuiAppBar-root .MuiButton-text:not(.MuiButton-textPrimary, :has(.MuiButton-startIcon > img)):hover { background: var(--gls-fill); }
+    .MuiAppBar-root .MuiButton-text:hover .MuiButton-startIcon { transform: scale(1.18); }
+}
+.MuiAppBar-root .MuiButton-text:active { transform: scale(0.96); }
+.MuiIconButton-root { border-radius: 50%; color: var(--gls-text); transition: background var(--gls-fast), transform var(--gls-time) var(--gls-spring); }
+.MuiAppBar-root .MuiIconButton-root { width: 42px; height: 42px; padding: 0; margin: 0; }
+@media (hover: hover) { .MuiIconButton-root:hover { background: var(--gls-fill2); transform: scale(1.06); } }
+.MuiIconButton-root:active { transform: scale(0.92); }
+.MuiAvatar-root { background: var(--gls-tint); color: var(--gls-on); }
+.MuiAppBar-root .MuiIconButton-root .MuiAvatar-root { width: 42px; height: 42px; }
+
+/* Second row (libraries): title on the left, tool groups on the right */
+.MuiAppBar-root > .MuiToolbar-root:nth-child(2) { --gls-bar: 46px; }
+.MuiAppBar-root > .MuiToolbar-root:nth-child(2) > .MuiButton-text:first-child, .MuiAppBar-root > .MuiToolbar-root:nth-child(2) > .MuiStack-root > .MuiButton-text:first-child { background: none; box-shadow: none; margin-left: -14px; padding: 0 14px; }
+.MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiTypography-root { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.025em; }
+.MuiChip-root { border-radius: var(--gls-r-pill); background: var(--gls-fill); color: var(--gls-dim); font-weight: 650; }
+.MuiButtonGroup-root { border-radius: var(--gls-r-pill); box-shadow: none; }
+.MuiAppBar-root .MuiButtonGroup-text { padding: 4px; gap: 1px; height: 46px; box-sizing: border-box; }
+.MuiAppBar-root .MuiButtonGroup-text .MuiButton-root { border: 0 !important; border-radius: var(--gls-r-pill) !important; min-width: 44px; height: 38px; padding: 0 10px; }
+.MuiAppBar-root .MuiButtonGroup-contained { gap: 8px; }
+.MuiAppBar-root .MuiButtonGroup-contained .MuiButton-root { height: 46px; border-radius: var(--gls-r-pill) !important; }
+.MuiAppBar-root .MuiButtonGroup-contained .MuiButton-root:not(:first-of-type) { background: var(--gls-glass) !important; color: var(--gls-text) !important; box-shadow: var(--gls-float) !important; min-width: 46px; padding: 0; -webkit-backdrop-filter: var(--gls-fx); backdrop-filter: var(--gls-fx); }
+
+/* Classic header (legacy layouts) */
+.skinHeader:not(.osdHeader) { background: linear-gradient(180deg, color-mix(in srgb, var(--gls-bg) 92%, transparent), color-mix(in srgb, var(--gls-bg) 55%, transparent) 70%, transparent) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; color: var(--gls-text); border: 0; }
+.headerTop { padding: 10px var(--gls-side) 6px !important; }
+.headerTabs { padding-bottom: 8px; }
+.emby-tabs-slider { gap: 2px; background: var(--gls-glass); border-radius: var(--gls-r-pill); box-shadow: var(--gls-rim); padding: 4px; display: inline-flex; -webkit-backdrop-filter: var(--gls-fx); backdrop-filter: var(--gls-fx); }
+.emby-tab-button { border-radius: var(--gls-r-pill) !important; padding: 0.55em 1.15em !important; margin: 0 2px !important; font-weight: 620 !important; color: var(--gls-text) !important; border: 0 !important; transition: color var(--gls-fast), background var(--gls-fast), box-shadow var(--gls-time) !important; }
+.emby-tab-button::before, .emby-tab-button::after { display: none !important; }
+.emby-tab-button-active { background: var(--gls-fill2) !important; color: var(--gls-text) !important; box-shadow: inset 1px 1.5px 1px -1px rgb(255 255 255 / 0.4);  }
+@media (hover: hover) { .emby-tab-button:not(.emby-tab-button-active):hover { background: var(--gls-hover) !important; color: var(--gls-text) !important; } }
+
+/* Side menu */
+.MuiDrawer-paper, .mainDrawer { background: var(--gls-glass-thick) !important; -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); border: 0 !important; border-radius: 30px; box-shadow: var(--gls-rim), var(--gls-drop); }
+.MuiDrawer-paper { min-width: 270px; margin: 10px; height: calc(100% - 20px) !important; padding: 8px 10px; box-sizing: border-box; }
+.MuiListItemButton-root, .navMenuOption { border-radius: var(--gls-r-pill) !important; margin: 2px 6px !important; width: auto !important; font-weight: 600; transition: background var(--gls-fast), color var(--gls-fast), padding var(--gls-time) var(--gls-ease); }
+.MuiListItemButton-root .MuiTypography-root { font-weight: 600; }
+.MuiListItemButton-root.Mui-selected, .navMenuOption-selected { background: var(--gls-fill2) !important; }
+.MuiListItemButton-root.Mui-selected .MuiListItemIcon-root { color: var(--gls-hi); }
+@media (hover: hover) { .MuiListItemButton-root:not(.Mui-selected):hover, .navMenuOption:not(.navMenuOption-selected):hover { background: var(--gls-fill) !important; } }
+.MuiListSubheader-root, .sidebarHeader { background: none !important; color: var(--gls-dim); font-weight: 700; font-size: 0.85rem; }

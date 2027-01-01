@@ -1,0 +1,52 @@
+/* ══ 3. BASE ══════════════════════════════════════════════════════════════ */
+html, body, .skinHeader, .emby-button, .emby-input, .emby-select, .emby-textarea, button, input, select, textarea,
+[class*="Mui"]:not(.MuiIcon-root, .material-icons) { font-family: var(--gls-font); }
+html { font-weight: 450; color: var(--gls-text); scroll-behavior: smooth; }
+body { letter-spacing: 0.002em; }
+h1, h2, h3, .sectionTitle { font-weight: 750; letter-spacing: -0.015em; }
+::selection { background: var(--gls-lo); color: #fff; }
+.material-icons { font-family: "Glassly Icons", "Material Icons" !important; }
+
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--gls-rgb) / 0.55) transparent; }
+
+/* Ambient light: a soft glow from above */
+html { background: var(--gls-bg); }
+.backgroundContainer {
+    background:
+        radial-gradient(80vw 70vh at 88% -18%, rgb(var(--gls-rgb) / 0.17), transparent 70%),
+        radial-gradient(70vw 60vh at 4% -8%, color-mix(in srgb, var(--gls-bg2) 90%, transparent), transparent 74%),
+        var(--gls-bg) !important;
+}
+.backgroundContainer.withBackdrop {
+    opacity: 1;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--gls-bg) 62%, transparent), color-mix(in srgb, var(--gls-bg) 94%, transparent) 62%) !important;
+}
+.backgroundContainer.backgroundContainer-transparent { background: none !important; }
+:root.layout-desktop, :root.layout-mobile { --gls-safe: env(safe-area-inset-top, 0px); }
+
+/* Keyboard focus: the same clear ring everywhere */
+:is(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--gls-hi); outline-offset: 3px; }
+.emby-input:focus-visible, .emby-textarea:focus-visible, .emby-select:focus-visible, .mdl-slider:focus-visible { outline: none; }
+
+/* Section titles and scroll buttons */
+.sectionTitle { color: var(--gls-text); font-size: 1.42rem; }
+.sectionTitleContainer, .sectionTitle-cards { position: relative; z-index: 1; }
+.sectionTitleTextButton { display: inline-flex !important; align-items: center; border-radius: var(--gls-r-pill); transition: color var(--gls-fast); }
+.sectionTitleTextButton .material-icons, .sectionTitleTextButton .sectionTitle + * { color: var(--gls-hi); transition: transform var(--gls-time) var(--gls-spring); }
+@media (hover: hover) {
+    .sectionTitleTextButton:hover { text-decoration: none; background: none !important; }
+    .sectionTitleTextButton:hover .sectionTitle { color: var(--gls-hi); }
+    .sectionTitleTextButton:hover .material-icons { transform: translateX(6px); }
+}
+.emby-scrollbuttons { gap: 6px; padding-top: 0 !important; align-items: center; }
+.emby-scrollbuttons-button { width: 38px; height: 38px; padding: 0 !important; margin: 0 !important; display: grid !important; place-items: center; background: var(--gls-fill) !important; border: 0 !important; color: var(--gls-text) !important; }
+.emby-scrollbuttons-button:disabled { opacity: 0.3; }
+
+/* Spinner */
+.mdl-spinner { width: 52px; height: 52px; }
+.mdl-spinner__layer { border-color: var(--gls-mid) !important; }
+.mdl-spinner__layer-2, .mdl-spinner__layer-4 { border-color: var(--gls-spot) !important; }
+.mdl-spinner__circle { border-width: 4px !important; }
+
+.appfooter { background: none; }
+hr, .MuiDivider-root { border-color: var(--gls-line) !important; }

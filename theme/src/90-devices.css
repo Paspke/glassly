@@ -1,0 +1,72 @@
+/* ══ 18. PHONE ════════════════════════════════════════════════════════════ */
+.layout-mobile { --gls-logo-size: 1.85rem; --gls-side: 12px; --gls-bar: 50px; --gls-bar-gap: 8px; --gls-r-card: 15px; }
+
+.layout-mobile .cardBox { margin-right: 10px !important; }
+.layout-mobile .cardText { font-size: 0.87rem; } .layout-mobile .cardText-secondary { font-size: 0.79rem; }
+.layout-mobile .sectionTitle { font-size: 1.22rem; }
+.layout-mobile .alphaPicker-fixed-right { right: 1px !important; }
+/* Glass menu button with the logo next to it */
+.MuiAppBar-root > .MuiToolbar-root:first-child > .MuiIconButton-root:first-child { width: var(--gls-bar); height: var(--gls-bar); flex: none; background: var(--gls-glass); box-shadow: var(--gls-float); -webkit-backdrop-filter: var(--gls-fx); backdrop-filter: var(--gls-fx); }
+.MuiAppBar-root > .MuiToolbar-root:first-child:not(:has(> .MuiStack-root))::after { content: ""; order: 1; flex: 0 1 var(--gls-logo-width); min-width: 0; height: var(--gls-logo-size); background: var(--gls-logo) left center / contain no-repeat; }
+.MuiAppBar-root > .MuiToolbar-root:first-child:not(:has(> .MuiStack-root)) > .MuiBox-root { order: 2; }
+.layout-mobile .MuiAppBar-root > .MuiToolbar-root { gap: 8px; }
+.layout-mobile .MuiAppBar-root .MuiIconButton-root { width: 40px; height: 40px; }
+.layout-mobile .MuiAppBar-root .MuiIconButton-root .MuiAvatar-root { width: 40px; height: 40px; }
+/* Narrow screens: library tools in their own row */
+@media (max-width: 599.95px) {
+    .MuiAppBar-root > .MuiToolbar-root:nth-child(2) { height: auto; flex-wrap: wrap; row-gap: 8px; }
+    .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiButtonGroup-text .MuiButton-root { min-width: 40px; padding: 0 6px; }
+    .MuiAppBar-root:has(> .MuiToolbar-root:nth-child(2) > .MuiStack-root) + div[aria-hidden="true"] { height: calc(var(--gls-bar) + var(--gls-bar-gap) + 124px + var(--gls-safe, 0px)) !important; }
+}
+.layout-mobile .cardOverlayContainer .cardOverlayButton-br, .layout-mobile .cardOverlayButton-br { margin-bottom: 8px !important; }
+/* Details page: poster centred above the title */
+.layout-mobile #itemDetailPage .itemBackdrop { height: 46vh; max-height: 420px; background-size: cover !important; background-position: center 20% !important; -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent); mask-image: linear-gradient(180deg, #000 50%, transparent); }
+.layout-mobile #itemDetailPage .itemBackdrop:not([style*="url"]) { display: block; }
+.layout-mobile #itemDetailPage .itemBackdrop::after { background: linear-gradient(0deg, color-mix(in srgb, var(--gls-bg) 80%, transparent), transparent 60%); }
+.layout-mobile #itemDetailPage .detailPageWrapperContainer, .layout-mobile #itemDetailPage .detailRibbon { background: none !important; height: auto !important; }
+.layout-mobile #itemDetailPage .infoWrapper { text-align: center; }
+.layout-mobile #itemDetailPage .infoWrapper > * { margin-inline: 0 !important; padding-inline: 0 !important; width: 100%; }
+.layout-mobile #itemDetailPage .infoWrapper .detailImageContainer .card { position: relative !important; inset: auto !important; transform: none !important; width: min(44vw, 200px) !important; max-width: none !important; margin: -25vh auto 18px !important; }
+.layout-mobile #itemDetailPage .infoWrapper .detailImageContainer .card.backdropCard { width: min(70vw, 320px) !important; margin-top: -19vh !important; }
+.layout-mobile #itemDetailPage .infoWrapper .detailImageContainer { display: flex !important; justify-content: center; }
+.layout-mobile #itemDetailPage .infoWrapper .detailImageContainer .card { flex: none; margin-inline: 0 !important; }
+.layout-mobile #itemDetailPage .infoWrapper .detailImageContainer .cardScalable { box-shadow: 0 12px 30px rgb(var(--gls-shade) / 0.4); }
+.layout-mobile #itemDetailPage .infoWrapper > :not(.detailImageContainer) { position: relative; z-index: 4; }
+.layout-mobile #itemDetailPage .itemName.infoText { font-size: 1.75rem; }
+.layout-mobile #itemDetailPage .nameContainer { align-items: center; }
+.layout-mobile #itemDetailPage .mainDetailButtons { justify-content: center; gap: 8px; }
+.layout-mobile #itemDetailPage .mainDetailButtons .detailButton { width: 46px; height: 46px; min-width: 46px; }
+.layout-mobile #itemDetailPage .mainDetailButtons > .btnPlay { flex: 1 0 100%; height: 52px; border-radius: var(--gls-r-pill) !important; }
+.layout-mobile #itemDetailPage .itemMiscInfo { justify-content: center; }
+.layout-mobile .nowPlayingBar { padding: 0 8px 8px !important; }
+.layout-mobile .nowPlayingBarTop { height: 64px !important; }
+.layout-mobile .nowPlayingImage { width: 46px !important; height: 46px !important; }
+.layout-mobile #loginPage { padding-top: 90px !important; }
+.layout-mobile .videoOsdBottom { padding: 60px 8px 10px !important; }
+.layout-mobile .videoOsdBottom .osdControls { border-radius: 24px; padding: 8px 10px !important; }
+.layout-mobile .videoOsdBottom .buttons { flex-wrap: nowrap; gap: 0; justify-content: space-between; }
+.layout-mobile .videoOsdBottom .paper-icon-button-light { width: 38px; height: 40px; flex: 0 1 auto; min-width: 30px; }
+.layout-mobile .osdHeader .MuiToolbar-root { flex-wrap: nowrap; } .layout-mobile .osdHeader .MuiBox-root { flex-wrap: nowrap; flex-shrink: 0; }
+.layout-mobile .osdHeader .MuiTypography-root { font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.layout-mobile .osdHeader .MuiIconButton-root { width: 42px; height: 42px; }
+.layout-mobile .videoOsdBottom .btnPause { width: 50px !important; height: 50px !important; min-width: 50px; margin: 0 4px !important; }
+
+/* ══ 19. TV ═══════════════════════════════════════════════════════════════ */
+/* TVs: no blur (too slow for it), denser glass instead */
+.layout-tv { --gls-glass: color-mix(in srgb, var(--gls-s2) 92%, transparent); --gls-glass-thick: var(--gls-s1); --gls-fx: none; --gls-fx-clear: none; }
+.layout-tv .cardBox { margin-right: 26px !important; }
+.layout-tv .card:focus .cardBox { transform: scale(1.09); }
+.layout-tv .card:focus .cardText-first { color: var(--gls-hi) !important; }
+.layout-tv :is(.raised, .emby-tab-button, .detailButton, .paper-icon-button-light, .listItem):focus { background: var(--gls-btn) !important; color: var(--gls-on) !important; box-shadow: var(--gls-halo) !important; outline: none; }
+.layout-tv #itemDetailPage .mainDetailButtons { gap: 20px; }
+
+/* ══ 20. ACCESSIBILITY ════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .card:hover .cardBox, .card:hover :is(.cardImageContainer, .blurhash-canvas) { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) { :root[data-theme] { --gls-glass: var(--gls-s2); --gls-glass-thick: var(--gls-s1); --gls-clear: rgb(12 13 24 / 0.9); --gls-fx: none; --gls-fx-clear: none; } }
+@media (prefers-contrast: more) { :root[data-theme] { --gls-glass: var(--gls-s1); --gls-glass-thick: var(--gls-bg); --gls-dim: var(--gls-text); --gls-rim: inset 0 0 0 1.5px var(--gls-text); --gls-line: var(--gls-text); } }
+
+/* Remote: focus should follow quickly */
+:root.layout-tv { --gls-card-time: 0.35s; }
