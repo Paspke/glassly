@@ -73,7 +73,7 @@ body:has(#itemDetailPage:not(.hide)) .backgroundContainer.withBackdrop { backgro
 #itemDetailPage .trackSelectionFieldContainer.hide { display: none !important; }
 #itemDetailPage .trackSelectionFieldContainer:hover { border-color: rgb(var(--gls-rgb) / 0.6); }
 #itemDetailPage .trackSelectionFieldContainer .selectLabel { flex: none !important; width: auto; margin: 0 8px 0 0 !important; white-space: nowrap; }
-#itemDetailPage .detailTrackSelect { background: none !important; border: 0 !important; box-shadow: none !important; padding: 7px 30px 7px 4px !important; font-weight: 620; width: auto !important; max-width: 340px; text-overflow: ellipsis; }
+#itemDetailPage .detailTrackSelect { background: none !important; border: 0 !important; box-shadow: none !important; padding: 7px 46px 7px 4px !important; font-weight: 620; width: auto !important; max-width: 340px; text-overflow: ellipsis; }
 #itemDetailPage .detailTrackSelect:disabled { opacity: 1; padding-right: 8px !important; color: var(--gls-text) !important; }
 #itemDetailPage .trackSelectionFieldContainer .selectArrowContainer { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); margin: 0 !important; pointer-events: none; }
 #itemDetailPage .itemDetailsGroup { order: 3; display: flex; flex-direction: column; gap: 7px; padding: 0; }

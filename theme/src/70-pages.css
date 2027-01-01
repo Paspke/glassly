@@ -67,6 +67,7 @@ body:has(#loginPage:not(.hide)) .MuiAppBar-root { visibility: hidden; }
 #loginPage .emby-button.block { margin: 10px 0 0 !important; width: 100%; }
 #loginPage .button-submit { height: 54px; font-size: 1.05rem; }
 #loginPage .loginDisclaimer { text-align: center; color: var(--gls-dim); }
+body:has(#loginPage:not(.hide)) .skinHeader .pageTitleWithLogo { visibility: hidden; }   /* the page has its own logo */
 #loginPage::before { content: ""; position: absolute; top: 1.8em; left: 2.2em; height: 3.4em; aspect-ratio: var(--gls-logo-ratio); background: var(--gls-logo) center / contain no-repeat; }
 #divUsers .card { width: 140px !important; }
 #divUsers .cardScalable { border-radius: 50%; }

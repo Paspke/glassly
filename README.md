@@ -19,6 +19,7 @@ A glass theme for the Jellyfin 12 web client. Floating glass bars, menus and pla
 - **Rounded cards with smooth hover.** Cards lift and zoom, records slide out of their album sleeve, people are round.
 - **Six colour worlds.** Every user picks their own in the Jellyfin settings.
 - **Illustrated library covers** for eleven library types, with your library names on them. Prefer your own pictures? There is a [version without covers](#how-to-install-this-theme).
+- **Made for plugins too.** The [20 most popular plugins](#plugins) with pages, buttons or windows of their own are styled to match.
 - **Everything included.** Fonts, icons, logo and covers are inside the one CSS file, nothing else is loaded.
 - **Considerate.** Visible keyboard focus, and support for reduced motion, reduced transparency and higher contrast.
 
@@ -46,17 +47,21 @@ A glass theme for the Jellyfin 12 web client. Floating glass bars, menus and pla
 
 ![Library covers](previews/covers.jpg)
 
+**Plugins**
+
+![Plugins](previews/plugins.jpg)
+
 ## How to install this theme?
 
 Choose one of the two versions and paste its line into the custom CSS box.
 
-**With library covers** (458 KB): your libraries get the illustrated covers shown above.
+**With library covers** (497 KB): your libraries get the illustrated covers shown above.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly.css");
 ```
 
-**Without library covers** (200 KB): your libraries keep the pictures they have in Jellyfin. Everything else is the same.
+**Without library covers** (238 KB): your libraries keep the pictures they have in Jellyfin. Everything else is the same.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly-no-covers.css");
@@ -163,8 +168,37 @@ Chromium browsers show the select menus (audio, subtitles, settings) in the them
 | **Firefox** | Everything except refraction, which becomes plain frosted glass. |
 | **Safari** | Not tested. |
 | **Apps** | Works in apps that show the web client. Native apps like Swiftfin or Jellyfin for Android TV do not load CSS. |
-| **Plugins** | [Media Bar](https://github.com/IAmParadox27/jellyfin-plugin-media-bar), [Jellyfin Enhanced](https://github.com/n00bcodr/Jellyfin-Enhanced) and Achievement Badges are styled to match. |
-| **Admin dashboard** | Keeps Jellyfin's own look. |
+| **Plugins** | 20 plugins are styled to match, see [below](#plugins). |
+| **Admin dashboard** | Keeps Jellyfin's own look, including the settings pages of plugins. Jellyfin 12 does not load custom CSS there. |
+
+### Plugins
+
+The plugins with the most GitHub stars that show something in the web client and run on Jellyfin 12:
+
+| Plugin | Styled |
+|---|---|
+| [Intro Skipper](https://github.com/intro-skipper/intro-skipper) | Skip button, stays above the player controls |
+| [Jellyfin Enhanced](https://github.com/n00bcodr/Jellyfin-Enhanced) | Panel, header buttons, all pages, Seerr windows |
+| [Home Screen Sections](https://github.com/IAmParadox27/jellyfin-plugin-home-sections) | Rows, labels, top ten |
+| [Media Bar](https://github.com/IAmParadox27/jellyfin-plugin-media-bar) | The large picture on the home page |
+| [Merge Versions](https://github.com/danieladov/jellyfin-plugin-mergeversions) | Version menu on the details page |
+| [InPlayerEpisodePreview](https://github.com/Namo2/InPlayerEpisodePreview) | Episode list in the player |
+| [SmartLists](https://github.com/jyourstone/jellyfin-smartlists-plugin) | The page for your own lists |
+| [Jellyfin Security (2FA)](https://github.com/ZL154/JellyfinSecurity) | Login buttons, entry in the settings |
+| [Lyrics](https://github.com/jellyfin/jellyfin-plugin-lrclib) | Lyrics page |
+| [SSO](https://github.com/K0lin/jellyfin-plugin-sso) | Login button |
+| [Editor's Choice](https://github.com/lachlandcp/jellyfin-editors-choice-plugin) | Banner on the home page |
+| [Custom Tabs](https://github.com/IAmParadox27/jellyfin-plugin-custom-tabs) | Tabs in the header |
+| [Plugin Pages](https://github.com/IAmParadox27/jellyfin-plugin-pages) | Entries in the user menu |
+| [SeerrFin](https://github.com/varunaditya-plus/SeerrFin) | Tabs, cards, request windows |
+| [Doomsday](https://github.com/tjklint/jellyfin-doomsday) | Header button, colours of the page |
+| [AI Upscaler](https://github.com/Kuschel-code/JellyfinUpscalerPlugin) | Menu in the player |
+| [Collection Sections](https://github.com/IAmParadox27/jellyfin-plugin-collection-sections) | Rows on the home page |
+| [HoverTrailer](https://github.com/Fovty/HoverTrailer) | Trailer preview |
+| [MDBList Ratings](https://github.com/Druidblack/Jellyfin.Plugin.MDBList_Ratings) | Ratings on the details page |
+| [Achievement Badges](https://github.com/ZL154/AchievementBadges_for_Jellyfin) | Achievements page, friends, settings |
+
+Plugins without a page of their own, such as metadata providers, need no styling and simply work.
 
 ## Troubleshooting
 

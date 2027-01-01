@@ -109,6 +109,8 @@
 /* Title logo in place of the title (films and series; the light theme keeps the text) */
 .layout-mobile:not([data-theme="light"]) #itemDetailPage:has(.itemBackdrop[style*="/Backdrop"]):has(.btnPlaystate:is([data-type="Movie"], [data-type="Series"])):has(.detailLogo[style*="url"]:not(.hide)) {
     & .detailLogo { display: block !important; position: absolute !important; z-index: 5; inset: auto !important; top: calc(var(--gls-hero) - var(--gls-top) - 130px) !important; left: 50% !important; transform: translateX(-50%); width: min(66vw, 320px) !important; height: 84px !important; margin: 0 !important; background-size: contain !important; background-position: center bottom !important; background-repeat: no-repeat !important; filter: drop-shadow(0 2px 12px rgb(0 0 0 / 0.5)); }
+    & .infoWrapper { justify-content: flex-start; }      /* a second line of facts grows downwards, never into the logo */
+    & .nameContainer { margin-top: calc(var(--gls-hero) - var(--gls-top) - 35px) !important; }
     & .nameContainer .itemName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
