@@ -82,9 +82,9 @@ Copy the whole content of [`theme/glassly.css`](theme/glassly.css) or [`theme/gl
 </details>
 
 <details>
-<summary>Stay on one version</summary>
+<summary>Stay on one version, or get an update right away</summary>
 
-Replace `@main` with a release tag, for example `@v1.3.3`. `@main` always gives you the latest version.
+Replace `@main` with a release tag, for example `@v1.3.3`. `@main` follows the latest version, but the CDN needs up to 12 hours and browsers can keep the old file for up to 7 days. If an update does not show up, use the tag of the newest [release](https://github.com/Paspke/glassly/releases) or clear the browser cache.
 </details>
 
 ### Theme Switcher
